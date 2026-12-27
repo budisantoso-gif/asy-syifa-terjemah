@@ -97,6 +97,10 @@ ol.notes ul{margin:.3em 0 .3em 1.1em;padding:0}
 .syarah summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--c-syarah);font-size:.92rem}
 .syarah .isi{padding:0 0 12px;font-size:.92rem;line-height:1.7}
 .syarah .src{font-size:.78rem;color:var(--mute);margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.kartu-bag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:12px 0}
+.kartu-bag h3{margin:0 0 2px;font-size:1.02rem}
 .legend{font-size:.8rem;color:var(--mute);margin:0 0 10px}
 .pribadi textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;resize:vertical}
 .pribadi small{color:var(--mute)}
@@ -165,7 +169,7 @@ const INFO = {};  // id -> {qism, bab}
 DATA.qism.forEach(q => q.bab.forEach(b => b.pasal.forEach(id => INFO[id] = {q, b})));
 
 let cur = null, size = +load("sy_size",17), favs = loadJ("sy_fav",[]), notes = loadJ("sy_notes",{}),
-    mark = loadJ("sy_mark",null), pos = loadJ("sy_pos",null), favOnly = false, noteOnly = false;
+    mark = loadJ("sy_mark",null), pos = loadJ("sy_pos",null), favOnly = false, noteOnly = false, tab = load('sy_tab','seq');
 const openQ = new Set(DATA.qism.map(q=>q.id));
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -250,23 +254,25 @@ function renderPasal(){
   const crumb = [inf.q.label, inf.b.label].filter(Boolean).join(" · ");
   const pb = p.pembuka ? `<div class="pembuka"><p class="ar" lang="ar">${esc(p.pembuka.ar)}</p><p>${inl(p.pembuka.tr)}</p><div class="ref">${esc(p.pembuka.ref)}</div></div>` : "";
   const fav = favs.includes(cur);
-  const secs = p.sections.map((s,k)=>{
+  const T = (tab==="pengantar" && !p.pengantar) || (tab==="catatan" && !Object.keys(p.notes).length) ? "seq" : tab;
+  const secs = T==="catatan"||T==="pengantar" ? "" : p.sections.map((s,k)=>{
     const ar = s.ar.map(a=>`<p class="ar" lang="ar">${esc(a).split("\n").join("<br>")}</p>`).join("");
     const tr = s.tr.map(t=>`<p${/^\*\(/.test(t)?' class="kecil"':""}>${lines(t)}</p>`).join("");
     const pre = s.pre.map(t=>`<p class="pre">${lines(t)}</p>`).join("");
     const on = mark && mark.id===cur && mark.i===k;
     const refs = [...new Set((s.tr.join(" ").match(/\[\^(\d+)\]/g)||[]).map(x=>x.replace(/\D/g,"")))].filter(n=>p.notes[n]&&p.notes[n].l==="syarah");
-    const sy = refs.map(n=>`<details class="syarah"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("");
-    return `<section class="bag" id="bag-${k}">
-      <button class="mark ${on?"on":""}" data-mark="${k}" aria-pressed="${on}" title="Tandai sebagai bacaan terakhir">📍${on?" ditandai":""}</button>
-      ${s.h?`<h3>${esc(s.h)}</h3>`:""}${pre}
-      ${ar?`<div class="arbox">${ar}</div>`:""}
-      ${tr?`<div class="lab">Terjemah</div><div class="tr">${tr}</div>`:""}${sy}</section>`;
+    const sy = T==="seq" ? refs.map(n=>`<details class="syarah"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("") : "";
+    const mk = `<button class="mark ${on?"on":""}" data-mark="${k}" aria-pressed="${on}" title="Tandai sebagai bacaan terakhir">📍${on?" ditandai":""}</button>`;
+    const h = s.h?`<h3>${esc(s.h)}</h3>`:"";
+    if(T==="seq") return `<section class="bag" id="bag-${k}">${mk}${h}${pre}${ar?`<div class="arbox">${ar}</div>`:""}${tr?`<div class="lab">Terjemah</div><div class="tr">${tr}</div>`:""}${sy}</section>`;
+    const body = T==="tr" ? (tr?`<div class="tr">${tr}</div>`:"") : (ar?`<div class="arbox">${ar}</div>`:"");
+    return `<section class="kartu-bag bag" id="bag-${k}">${mk}${h}${body}</section>`;
   }).join("");
   const nk = Object.keys(p.notes).sort((a,b)=>a-b);
-  const nl = nk.filter(n=>p.notes[n].l!=="syarah").length ? `<h3 class="cat">Catatan kaki</h3>
+  const showSy = T==="catatan"; const nf = nk.filter(n=>showSy||p.notes[n].l!=="syarah");
+  const nl = (T==="seq"||T==="catatan") && nf.length ? `<h3 class="cat">Catatan kaki</h3>
     <p class="legend">Label: <span class="chip teks">[Teks]</span> variasi redaksi · <span class="chip editor">[Penyunting edisi]</span> · <span class="chip syarah">[Syarah]</span> dikutip, tampil di kotak ungu di bawah terjemah · <span class="chip penerjemah">[Penerjemah]</span> · <span class="chip belum">[Belum diverifikasi]</span></p>
-    <ol class="notes">${nk.filter(n=>p.notes[n].l!=="syarah").map(n=>`<li id="fn-${n}"><span class="nn">${n}.</span>${chipHTML(p.notes[n])}${noteBody(p.notes[n].t)}</li>`).join("")}</ol>` : "";
+    <ol class="notes">${nf.map(n=>`<li id="fn-${n}"><span class="nn">${n}.</span>${chipHTML(p.notes[n])}${noteBody(p.notes[n].t)}</li>`).join("")}</ol>` : "";
   $("#main").innerHTML = `
    <section class="kartu">
      <div class="crumb">${esc(crumb)}${crumb?" · ":""}${esc(p.num)}</div>
@@ -276,7 +282,8 @@ function renderPasal(){
      <div class="tools"><button data-fav="1" class="${fav?"on":""}" aria-pressed="${fav}">${fav?"★ Favorit":"☆ Favorit"}</button><button data-jump="catatan-pribadi">✎ Catatan saya</button></div>
    </section>
    <div class="meta">${(p.meta||[]).map(m=>`<div>${inl(m)}</div>`).join("")}</div>
-   ${p.pengantar?`<aside class="pengantar"><div class="lbl"><b>Pengantar</b> · lapisan refleksi, bukan perkataan Qadhi 'Iyadh</div><p>${inl(p.pengantar)}</p></aside>`:""}
+   ${p.pengantar&&(T==="seq"||T==="pengantar")?`<aside class="pengantar"><div class="lbl"><b>Pengantar</b> · lapisan refleksi, bukan perkataan Qadhi 'Iyadh</div><p>${inl(p.pengantar)}</p></aside>`:""}
+   <div class="tabs" role="tablist">${[["seq","Berurutan"],["tr","Terjemah"],["ar","Teks Arab"],["catatan","Catatan kaki"],["pengantar","Pengantar"]].map(([k,v])=>`<button data-tab="${k}" role="tab" aria-selected="${k===T}" class="${k===T?"on":""}">${v}</button>`).join("")}</div>
    ${secs}
    ${nl}
    <h3 class="cat" id="catatan-pribadi">Catatan pribadi</h3>
@@ -317,6 +324,7 @@ document.addEventListener("click", e => {
   if(b.dataset.go) go(b.dataset.go);
   else if(b.dataset.fn) openFn(b.dataset.fn);
   else if(b.dataset.close) closeSheet();
+  else if(b.dataset.tab){ tab=b.dataset.tab; save('sy_tab',tab); renderPasal(); }
   else if(b.dataset.fav){ favs = favs.includes(cur) ? favs.filter(x=>x!==cur) : [...favs,cur]; saveJ("sy_fav",favs); renderPasal(); renderList(); }
   else if(b.dataset.mark !== undefined){
     const k = +b.dataset.mark;

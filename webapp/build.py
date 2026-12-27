@@ -184,6 +184,8 @@ def main():
     out = (tpl.replace("__FONT400__", f4).replace("__FONT700__", f7)
               .replace("__DATA__", json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")))
     (HERE / "index.html").write_text(out, encoding="utf-8")
+    docs = HERE.parent / "docs"; docs.mkdir(exist_ok=True)  # untuk GitHub Pages (main /docs)
+    (docs / "index.html").write_text(out, encoding="utf-8")
     print("index.html:", len(out) // 1024, "KB;", len(pasal), "pasal")
     for pid, p in pasal.items():
         print(" ", pid, "|", p["num"], "|", p["judul"], "|", len(p["sections"]), "bagian |", len(p["notes"]), "catatan")
