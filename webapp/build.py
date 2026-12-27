@@ -41,6 +41,8 @@ SUMBER = [
          judul="Sumpah Allah demi kedudukan Nabi ﷺ"),
     dict(file="v3-09-Surah-Adh-Dhuha.md", qism="q1", bab="q1-b1", ids=["q1-b1-p5"], num="Pasal 5",
          judul="Surah ad-Dhuha: enam bentuk kemuliaan"),
+    dict(file="v3-15-Tempat-Dianjurkan-Salawat-dan-Salam.md", qism="q2", bab="q2-b4", ids=["q2-b4-p3"], num="Pasal 3",
+         judul="Tempat-tempat yang dianjurkan bersalawat dan salam atas beliau"),
     dict(file="v3-14-Memuliakan-Tempat-dan-Jejak-Nabi.md", qism="q2", bab="q2-b3", ids=["q2-b3-p7"], num="Pasal 7",
          judul="Memuliakan tempat, jejak, dan hal yang berkaitan dengan Nabi ﷺ"),
     dict(file="v3-13-Cinta-dan-Rindu-Para-Salaf.md", qism="q2", bab="q2-b2", ids=["q2-b2-p3"], num="Pasal 3",
@@ -66,7 +68,7 @@ QISM = [
              pasal=["q2-b2-p1", "q2-b2-p2", "q2-b2-p3"], sisa="Pasal lain: belum diisi"),
         dict(id="q2-b3", label="Bab 3", title="Mengagungkan perintah beliau, wajibnya menghormati dan berbakti kepada beliau",
              pasal=["q2-b3-p7"], sisa="Pasal lain: belum diisi"),
-        dict(id="q2-b4", label="Bab 4", title="Salawat dan salam atas beliau, hukum dan keutamaannya", pasal=["q2-b4-p9","q2-b4-p10"], sisa="Pasal lain: belum diisi")]),
+        dict(id="q2-b4", label="Bab 4", title="Salawat dan salam atas beliau, hukum dan keutamaannya", pasal=["q2-b4-p3","q2-b4-p9","q2-b4-p10"], sisa="Pasal lain: belum diisi")]),
     dict(id="q3", label="Qism 3", title=None, bab=[], kosong=True),
     dict(id="q4", label="Qism 4", title=None, bab=[], kosong=True),
 ]
