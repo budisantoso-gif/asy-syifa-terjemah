@@ -93,10 +93,10 @@ ol.notes ul{margin:.3em 0 .3em 1.1em;padding:0}
 .chip.syarah{color:var(--c-syarah);background:var(--b-syarah)}
 .chip.penerjemah{color:var(--c-penerjemah);background:var(--b-penerjemah)}
 .chip.belum{color:var(--c-belum);background:var(--b-belum)}
-.syarah{margin:10px 0;border:1px solid var(--c-syarah);border-radius:12px;background:var(--b-syarah);padding:0 14px}
-.syarah summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--c-syarah);font-size:.92rem}
-.syarah .isi{padding:0 0 12px;font-size:.92rem;line-height:1.7}
-.syarah .src{font-size:.78rem;color:var(--mute);margin-bottom:6px}
+.syarahbox{margin:10px 0;border:1px solid var(--c-syarah);border-radius:12px;background:var(--b-syarah);padding:0 14px}
+.syarahbox summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--c-syarah);font-size:.92rem}
+.syarahbox .isi{padding:0 0 12px;font-size:.92rem;line-height:1.7}
+.syarahbox .src{font-size:.78rem;color:var(--mute);margin-bottom:6px}
 .tabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
 .tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .kartu-bag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:12px 0}
@@ -156,6 +156,7 @@ ol.notes ul{margin:.3em 0 .3em 1.1em;padding:0}
 // ===================================================================
 const DATA = __DATA__;
 // ===================================================================
+const CHIPC = {"Teks":"teks","Penyunting edisi":"editor","Syarah":"syarah","Penerjemah":"penerjemah","Belum diverifikasi":"belum"};
 const LABEL = {teks:"Teks", editor:"Penyunting edisi", syarah:"Syarah", penerjemah:"Penerjemah"};
 const $ = s => document.querySelector(s);
 const load = (k,d) => { try { const v = localStorage.getItem(k); return v===null ? d : v } catch(e) { return d } };
@@ -176,6 +177,7 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;
 const norm = s => s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/['’`ʿʾ‘-]/g," ").replace(/\s+/g," ");
 function inl(s){
   return esc(s)
+   .replace(/\*\*\[(Teks|Penyunting edisi|Syarah|Penerjemah|Belum diverifikasi)\]\*\*/g,(m,x)=>`<span class="chip ${CHIPC[x]}">[${x}]</span>`)
    .replace(/`([^`]+)`/g,'<span class="ar-i" lang="ar" dir="rtl">$1</span>')
    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
    .replace(/\*([^*]+)\*/g,"<em>$1</em>")
@@ -191,7 +193,7 @@ ORDER.forEach(id => { const p=P[id];
   HAY[id] = norm([p.num,p.judul,p.ar||"",p.pengantar||"",...p.sections.flatMap(s=>[s.h||"",...s.ar,...s.tr]),
     ...Object.values(p.notes).map(n=>n.t)].join(" ")); });
 
-function chipHTML(n){ return `<span class="chip ${n.l}">[${LABEL[n.l]}]</span>` + (n.f ? `<span class="chip belum">[Belum diverifikasi]</span>` : ""); }
+function chipHTML(n){ if(n.x) return ""; return `<span class="chip ${n.l}">[${LABEL[n.l]}]</span>` + (n.f ? `<span class="chip belum">[Belum diverifikasi]</span>` : ""); }
 function noteBody(t){
   const ls = t.split("\n"), out=[]; let ul=false, first=true;
   for(const l of ls){
@@ -261,7 +263,7 @@ function renderPasal(){
     const pre = s.pre.map(t=>`<p class="pre">${lines(t)}</p>`).join("");
     const on = mark && mark.id===cur && mark.i===k;
     const refs = [...new Set((s.tr.join(" ").match(/\[\^(\d+)\]/g)||[]).map(x=>x.replace(/\D/g,"")))].filter(n=>p.notes[n]&&p.notes[n].l==="syarah");
-    const sy = T==="seq" ? refs.map(n=>`<details class="syarah"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("") : "";
+    const sy = T==="seq" ? refs.map(n=>`<details class="syarahbox"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("") : "";
     const mk = `<button class="mark ${on?"on":""}" data-mark="${k}" aria-pressed="${on}" title="Tandai sebagai bacaan terakhir">📍${on?" ditandai":""}</button>`;
     const h = s.h?`<h3>${esc(s.h)}</h3>`:"";
     if(T==="seq") return `<section class="bag" id="bag-${k}">${mk}${h}${pre}${ar?`<div class="arbox">${ar}</div>`:""}${tr?`<div class="lab">Terjemah</div><div class="tr">${tr}</div>`:""}${sy}</section>`;
@@ -277,7 +279,7 @@ function renderPasal(){
    <section class="kartu">
      <div class="crumb">${esc(crumb)}${crumb?" · ":""}${esc(p.num)}</div>
      ${p.ar?`<p class="ar" lang="ar">${esc(p.ar)}</p>`:""}
-     <h2>${inl(p.judul)}</h2>
+     <h2>${inl(p.judul)}</h2>${p.sub?`<div class="crumb">${inl(p.sub)}</div>`:""}
      ${pb}
      <div class="tools"><button data-fav="1" class="${fav?"on":""}" aria-pressed="${fav}">${fav?"★ Favorit":"☆ Favorit"}</button><button data-jump="catatan-pribadi">✎ Catatan saya</button></div>
    </section>

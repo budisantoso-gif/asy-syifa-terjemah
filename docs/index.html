@@ -93,10 +93,10 @@ ol.notes ul{margin:.3em 0 .3em 1.1em;padding:0}
 .chip.syarah{color:var(--c-syarah);background:var(--b-syarah)}
 .chip.penerjemah{color:var(--c-penerjemah);background:var(--b-penerjemah)}
 .chip.belum{color:var(--c-belum);background:var(--b-belum)}
-.syarah{margin:10px 0;border:1px solid var(--c-syarah);border-radius:12px;background:var(--b-syarah);padding:0 14px}
-.syarah summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--c-syarah);font-size:.92rem}
-.syarah .isi{padding:0 0 12px;font-size:.92rem;line-height:1.7}
-.syarah .src{font-size:.78rem;color:var(--mute);margin-bottom:6px}
+.syarahbox{margin:10px 0;border:1px solid var(--c-syarah);border-radius:12px;background:var(--b-syarah);padding:0 14px}
+.syarahbox summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--c-syarah);font-size:.92rem}
+.syarahbox .isi{padding:0 0 12px;font-size:.92rem;line-height:1.7}
+.syarahbox .src{font-size:.78rem;color:var(--mute);margin-bottom:6px}
 .tabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
 .tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .kartu-bag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:12px 0}
@@ -174,9 +174,23 @@ const DATA = {
   {
    "id": "q1",
    "label": "Qism 1",
-   "title": null,
+   "title": "Pengagungan Allah atas kedudukan Nabi ﷺ",
    "sisa": "Bab lain: belum diisi",
    "bab": [
+    {
+     "id": "q1-b1",
+     "label": "Bab 1",
+     "title": "Pujian Allah ta'ala kepada beliau",
+     "pasal": [
+      "q1-b1-p1",
+      "q1-b1-p2",
+      "q1-b1-p3",
+      "q1-b1-p4",
+      "q1-b1-p5",
+      "q1-b1-p6"
+     ],
+     "sisa": "Pasal lain: belum diisi"
+    },
     {
      "id": "q1-b2",
      "label": "Bab 2",
@@ -198,8 +212,10 @@ const DATA = {
      "id": "q2-b1",
      "label": "Bab 1",
      "title": null,
-     "pasal": [],
-     "kosong": true
+     "pasal": [
+      "q2-b1-p3"
+     ],
+     "sisa": "Pasal lain: belum diisi"
     },
     {
      "id": "q2-b2",
@@ -759,10 +775,1175 @@ const DATA = {
      "f": false
     }
    }
+  },
+  "q2-b1-p3": {
+   "id": "q2-b1-p3",
+   "num": "Pasal 3",
+   "judul": "Wajibnya mengikuti beliau ﷺ",
+   "ar": "الْفَصْلُ الثَّالِثُ: وُجُوبُ اتِّبَاعِهِ وَامْتِثَالِ سُنَّتِهِ وَالِاقْتِدَاءِ بِهَدْيِهِ",
+   "sub": "Pasal ketiga: Wajibnya mengikuti beliau, menjalankan sunnahnya, dan meneladani petunjuknya",
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 2, Bab 1, Pasal 3: \"Wujub Ittiba'ihi wa Imtitsal Sunnatihi wal-Iqtida' bi Hadyihi\". Jilid 2 hlm. 21–26 (nomor halaman cetak Shamela; page_id 762–766).",
+    "Cakupan: dari awal pasal sampai hadis 'Aisyah tentang orang yang menjauhi keringanan. Riwayat sesudahnya (hadis tentang Al-Qur'an \"sa'b mustash'ab\" dan seterusnya) tidak diterjemahkan di sini."
+   ],
+   "pengantar": "Pasal ini dibuka dengan satu ayat yang menautkan cinta dan mengikuti: jika kita mengaku mencintai Allah, apa buktinya? Kita membacanya pelan-pelan, sebagai pertanyaan kepada diri sendiri, bukan sebagai tuduhan kepada siapa pun.",
+   "sections": [
+    {
+     "h": "1. Tiga ayat tentang mengikuti",
+     "pre": [],
+     "ar": [
+      "وَأَمَّا وُجُوبُ اتِّبَاعِهِ ﷺ وَامْتِثَالِ سُنَّتِهِ وَالِاقْتِدَاءِ بِهَدْيِهِ فَقَدْ قَالَ تَعَالَى: «قُلْ إِنْ كُنْتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ». وَقَالَ: «فَآمِنُوا بِاللَّهِ وَرَسُولِهِ النَّبِيِّ الْأُمِّيِّ الَّذِي يُؤْمِنُ بِاللَّهِ وَكَلِمَاتِهِ وَاتَّبِعُوهُ لَعَلَّكُمْ تَهْتَدُونَ». وَقَالَ: «فَلَا وَرَبِّكَ لَا يُؤْمِنُونَ حَتَّى يُحَكِّمُوكَ فِيمَا شَجَرَ بَيْنَهُمْ» إِلَى قَوْلِهِ: «تَسْلِيمًا». أَيْ يَنْقَادُوا لِحُكْمِكَ. يُقَالُ: «سَلَّمَ» وَ«اسْتَسْلَمَ» وَ«أَسْلَمَ» إِذَا انْقَادَ. وَقَالَ تَعَالَى: «لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ لِمَنْ كَانَ يَرْجُو اللَّهَ وَالْيَوْمَ الْآخِرَ» الْآيَةَ."
+     ],
+     "tr": [
+      "Tentang kewajiban mengikuti beliau ﷺ, menjalankan sunnahnya, dan meneladani petunjuknya (*hadyihi*), Allah ta'ala telah berfirman:",
+      "«Katakanlah: Jika kalian mencintai Allah, ikutilah aku, niscaya Allah mencintai kalian dan mengampuni dosa-dosa kalian.» (QS Ali 'Imran [3]: 31)[^1]",
+      "Dan Dia berfirman: «Maka berimanlah kepada Allah dan Rasul-Nya, nabi yang ummi, yang beriman kepada Allah dan kalimat-kalimat-Nya, dan ikutilah dia, agar kalian mendapat petunjuk.» (QS al-A'raf [7]: 158)[^2]",
+      "Dan Dia berfirman: «Maka demi Tuhanmu, mereka tidak beriman hingga mereka menjadikan engkau hakim dalam perkara yang mereka perselisihkan...» sampai firman-Nya: «...dan mereka menerima dengan sepenuhnya.» (QS an-Nisa' [4]: 65)[^3]",
+      "Maksudnya: mereka tunduk pada putusanmu. Kata *sallama*, *istaslama*, dan *aslama* sama-sama dipakai untuk orang yang tunduk.",
+      "Dan Allah ta'ala berfirman: «Sungguh telah ada pada diri Rasulullah suri teladan yang baik bagi orang yang mengharap Allah dan hari akhir...» (sampai akhir ayat) (QS al-Ahzab [33]: 21)[^4]"
+     ]
+    },
+    {
+     "h": "2. Penjelasan para ulama tentang teladan, dan tentang cinta yang dibuktikan dengan taat",
+     "pre": [],
+     "ar": [
+      "قَالَ مُحَمَّدُ بْنُ عَلِيٍّ التِّرْمِذِيُّ: «الْأُسْوَةُ» فِي الرَّسُولِ: الِاقْتِدَاءُ بِهِ وَالِاتِّبَاعُ لِسُنَّتِهِ وَتَرْكُ مُخَالَفَتِهِ فِي قَوْلٍ أَوْ فِعْلٍ. وَقَالَ غَيْرُ وَاحِدٍ مِنَ الْمُفَسِّرِينَ بِمَعْنَاهُ. وَقِيلَ: هُوَ عِتَابٌ لِلْمُتَخَلِّفِينَ عَنْهُ. وَقَالَ سَهْلٌ فِي قَوْلِهِ تَعَالَى: «صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ» قَالَ: بِمُتَابَعَةِ السُّنَّةِ. فَأَمَرَهُمْ تَعَالَى بِذَلِكَ وَوَعَدَهُمُ الِاهْتِدَاءَ بِاتِّبَاعِهِ، لِأَنَّ اللَّهَ تَعَالَى أَرْسَلَهُ بِالْهُدَى وَدِينِ الْحَقِّ لِيُزَكِّيَهُمْ، وَيُعَلِّمَهُمُ الْكِتَابَ وَالْحِكْمَةَ، وَيَهْدِيَهُمْ إِلَى صِرَاطٍ مُسْتَقِيمٍ. وَوَعَدَهُمْ مَحَبَّتَهُ تَعَالَى فِي الْآيَةِ الْأُخْرَى وَمَغْفِرَتَهُ إِذَا اتَّبَعُوهُ وَآثَرُوهُ عَلَى أَهْوَائِهِمْ وَمَا تَجْنَحُ إِلَيْهِ نُفُوسُهُمْ، وَأَنَّ صِحَّةَ إِيمَانِهِمْ بِانْقِيَادِهِمْ لَهُ، وَرِضَاهُمْ بِحُكْمِهِ، وَتَرْكِ الِاعْتِرَاضِ عَلَيْهِ.",
+      "وَرُوِيَ عَنِ الْحَسَنِ: أَنَّ أَقْوَامًا قَالُوا: يَا رَسُولَ اللَّهِ، إِنَّا نُحِبُّ اللَّهَ. فَأَنْزَلَ اللَّهُ تَعَالَى: «قُلْ إِنْ كُنْتُمْ تُحِبُّونَ اللَّهَ» الْآيَةَ.",
+      "وَرُوِيَ: أَنَّ الْآيَةَ نَزَلَتْ فِي كَعْبِ بْنِ الْأَشْرَفِ وَغَيْرِهِ، وَأَنَّهُمْ قَالُوا: «نَحْنُ أَبْنَاءُ اللَّهِ وَأَحِبَّاؤُهُ» وَ«نَحْنُ أَشَدُّ حُبًّا لِلَّهِ»، فَأَنْزَلَ اللَّهُ الْآيَةَ.",
+      "وَقَالَ الزَّجَّاجُ: مَعْنَاهُ: إِنْ كُنْتُمْ تُحِبُّونَ اللَّهَ، أَنْ تَقْصِدُوا طَاعَتَهُ، فَافْعَلُوا مَا أَمَرَكُمْ بِهِ، إِذْ مَحَبَّةُ الْعَبْدِ لِلَّهِ وَالرَّسُولِ طَاعَتُهُ لَهُمَا وَرِضَاهُ بِمَا أَمَرَا، وَمَحَبَّةُ اللَّهِ لَهُمْ عَفْوُهُ عَنْهُمْ وَإِنْعَامُهُ عَلَيْهِمْ بِرَحْمَتِهِ. وَيُقَالُ: الْحُبُّ مِنَ اللَّهِ عِصْمَةٌ وَتَوْفِيقٌ، وَمِنَ الْعِبَادِ طَاعَةٌ، كَمَا قَالَ الْقَائِلُ:\nتَعْصِي الْإِلَهَ وَأَنْتَ تُظْهِرُ حُبَّهُ ... هَذَا لَعَمْرِي فِي الْقِيَاسِ بَدِيعُ\nلَوْ كَانَ حُبُّكَ صَادِقًا لَأَطَعْتَهُ ... إِنَّ الْمُحِبَّ لِمَنْ يُحِبُّ مُطِيعُ",
+      "وَيُقَالُ: مَحَبَّةُ الْعَبْدِ لِلَّهِ تَعْظِيمُهُ لَهُ وَهَيْبَتُهُ مِنْهُ، وَمَحَبَّةُ اللَّهِ لَهُ رَحْمَتُهُ وَإِرَادَتُهُ الْجَمِيلَ لَهُ، وَتَكُونُ بِمَعْنَى مَدْحِهِ وَثَنَائِهِ عَلَيْهِ. قَالَ الْقُشَيْرِيُّ: فَإِذَا كَانَ بِمَعْنَى الرَّحْمَةِ وَالْإِرَادَةِ وَالْمَدْحِ كَانَ مِنْ صِفَاتِ الذَّاتِ. وَسَيَأْتِي بَعْدُ فِي ذِكْرِ مَحَبَّةِ الْعَبْدِ غَيْرُ هَذَا بِحَوْلِ اللَّهِ تَعَالَى."
+     ],
+     "tr": [
+      "Muhammad bin 'Ali at-Tirmidzi[^5] berkata: «Teladan (*uswah*) pada diri Rasul berarti meneladani beliau, mengikuti sunnahnya, dan tidak menyelisihi beliau dalam ucapan maupun perbuatan.» Tidak sedikit ahli tafsir yang berpendapat serupa. Ada pula yang berpendapat bahwa ayat itu teguran bagi mereka yang tertinggal dari beliau[^20].",
+      "Sahl[^6] berkata tentang firman Allah ta'ala «jalan orang-orang yang Engkau beri nikmat»: «(yaitu) dengan mengikuti sunnah.» Maka Allah ta'ala memerintahkan hal itu kepada mereka, dan menjanjikan petunjuk bagi yang mengikuti beliau. Sebab Allah ta'ala mengutus beliau dengan petunjuk dan agama yang benar, untuk menyucikan mereka, mengajari mereka Kitab dan hikmah, dan menunjuki mereka ke jalan yang lurus.",
+      "Allah juga menjanjikan cinta-Nya, sebagaimana dalam ayat yang lain[^7], serta ampunan-Nya, bila mereka mengikuti beliau dan mengutamakannya di atas hawa nafsu dan kecenderungan jiwa mereka. Dan Dia memberi tahu[^21] bahwa sahnya iman mereka bergantung pada ketundukan kepada beliau, ridha pada putusan beliau, dan tidak membantahnya.",
+      "Diriwayatkan dari al-Hasan[^8] bahwa beberapa kaum berkata, «Wahai Rasulullah, kami mencintai Allah.» Maka Allah ta'ala menurunkan firman-Nya, «Katakanlah: Jika kalian mencintai Allah...» sampai akhir ayat.",
+      "Diriwayatkan pula bahwa ayat itu turun tentang Ka'b bin al-Asyraf dan lainnya[^9]. Mereka berkata, «Kami putra-putra Allah dan kekasih-kekasih-Nya» (QS al-Ma'idah [5]: 18) dan «Kami lebih besar cintanya kepada Allah.» Maka Allah menurunkan ayat itu.",
+      "az-Zajjaj[^10] berkata: «Maknanya: jika kalian mencintai Allah, yakni kalian bermaksud menaati-Nya, maka lakukanlah apa yang Dia perintahkan kepada kalian. Sebab cinta seorang hamba kepada Allah dan Rasul-Nya itu berupa ketaatan kepada keduanya dan kerelaan atas apa yang keduanya perintahkan, sedangkan cinta Allah kepada mereka berupa pemaafan dan limpahan rahmat-Nya.»",
+      "Dikatakan pula: cinta dari Allah berupa penjagaan dan taufik, dan cinta dari hamba berupa ketaatan, seperti kata seorang penyair[^11]:",
+      "> Engkau durhaka kepada Tuhan, sementara engkau menampakkan cinta kepada-Nya.\n> Demi umurku, ini menurut qiyas sungguh aneh.\n> Seandainya cintamu benar, niscaya engkau menaati-Nya.\n> Sesungguhnya orang yang mencinta itu taat kepada yang dicintainya.",
+      "Dikatakan pula: cinta hamba kepada Allah ialah mengagungkan dan segan kepada-Nya, sedangkan cinta Allah kepada hamba ialah rahmat-Nya dan kehendak-Nya akan kebaikan baginya. Cinta Allah juga bisa berarti pujian dan sanjungan-Nya atas hamba itu. al-Qusyairi[^12] berkata: «Jika cinta itu bermakna rahmat, kehendak, dan pujian, maka ia termasuk sifat dzat.» Pembahasan lain tentang cinta hamba akan datang nanti, dengan daya dari Allah ta'ala."
+     ]
+    },
+    {
+     "h": "3. Hadis al-'Irbadh bin Sariyah, dan hadis Abu Rafi'",
+     "pre": [],
+     "ar": [
+      "عَنِ الْعِرْبَاضِ بْنِ سَارِيَةَ فِي حَدِيثِهِ فِي مَوْعِظَةِ النَّبِيِّ ﷺ أَنَّهُ قَالَ: «فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ، عَضُّوا عَلَيْهَا بِالنَّوَاجِذِ، وَإِيَّاكُمْ وَمُحْدَثَاتِ الْأُمُورِ، فَإِنَّ كُلَّ مُحْدَثَةٍ بِدْعَةٌ، وَكُلَّ بِدْعَةٍ ضَلَالَةٌ». زَادَ فِي حَدِيثِ جَابِرٍ بِمَعْنَاهُ: «وَكُلَّ ضَلَالَةٍ فِي النَّارِ».",
+      "وَفِي حَدِيثِ أَبِي رَافِعٍ عَنْهُ ﷺ: «لَا أُلْفِيَنَّ أَحَدَكُمْ مُتَّكِئًا عَلَى أَرِيكَتِهِ، يَأْتِيهِ الْأَمْرُ مِنْ أَمْرِي مِمَّا أَمَرْتُ بِهِ أَوْ نَهَيْتُ عَنْهُ، فَيَقُولُ: لَا أَدْرِي، مَا وَجَدْنَا فِي كِتَابِ اللَّهِ اتَّبَعْنَاهُ»."
+     ],
+     "tr": [
+      "Dari al-'Irbadh bin Sariyah, dalam hadisnya tentang nasihat Nabi ﷺ[^13], bahwa beliau bersabda:",
+      "«Maka hendaklah kalian berpegang pada sunnahku dan sunnah para khalifah yang lurus lagi mendapat petunjuk. Gigitlah ia dengan gigi geraham[^14]. Dan waspadalah terhadap perkara-perkara yang diada-adakan, karena setiap perkara yang diada-adakan adalah bid'ah, dan setiap bid'ah adalah kesesatan.»[^15]",
+      "Dalam hadis Jabir yang semakna ada tambahan: «Dan setiap kesesatan di neraka.»[^16]",
+      "Dan dalam hadis Abu Rafi' dari beliau ﷺ:",
+      "«Jangan sampai kudapati salah seorang dari kalian bersandar di dipannya, lalu datang kepadanya suatu perkara dari urusanku, yang kuperintahkan atau kularang, lalu ia berkata: \"Aku tidak tahu. Apa yang kami temukan dalam Kitab Allah, itulah yang kami ikuti.\"»[^17]"
+     ]
+    },
+    {
+     "h": "4. Orang yang menjauhi keringanan yang dilakukan Nabi ﷺ",
+     "pre": [],
+     "ar": [
+      "وَفِي حَدِيثِ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا: «صَنَعَ رَسُولُ اللَّهِ ﷺ شَيْئًا تَرَخَّصَ فِيهِ، فَتَنَزَّهَ عَنْهُ قَوْمٌ، فَبَلَغَ ذَلِكَ النَّبِيَّ ﷺ، فَحَمِدَ اللَّهَ ثُمَّ قَالَ: «مَا بَالُ قَوْمٍ يَتَنَزَّهُونَ عَنِ الشَّيْءِ أَصْنَعُهُ؟ فَوَاللَّهِ إِنِّي لَأَعْلَمُهُمْ بِاللَّهِ، وَأَشَدُّهُمْ لَهُ خَشْيَةً»."
+     ],
+     "tr": [
+      "Dan dalam hadis 'Aisyah radhiyallahu 'anha:",
+      "«Rasulullah ﷺ melakukan sesuatu dengan mengambil keringanan, lalu sekelompok orang menjauhi hal itu[^18]. Kabar itu sampai kepada Nabi ﷺ, maka beliau memuji Allah, lalu bersabda: \"Mengapa ada orang-orang yang menjauhi sesuatu yang kulakukan? Demi Allah, sungguh akulah yang paling mengenal Allah di antara mereka, dan paling besar rasa takutnya kepada-Nya.\"»[^19]",
+      "*(Sampel berhenti di sini. Riwayat berikutnya dalam pasal yang sama, mulai dari hadis tentang Al-Qur'an yang \"berat dan sulit\", tidak diterjemahkan dalam sampel ini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Cocok dengan Qur'an Shamela: Ali 'Imran 3:31. Teks edisi menyebut ayat yang sama. Lanjutan ayat «dan Allah Maha Pengampun lagi Maha Penyayang» dicantumkan penyunting edisi di catatan kaki.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"al-A'raf ayat 157\". Menurut Qur'an Shamela, kalimat «fa aminu billahi wa rasulihin-nabiyyil-ummiyy…» ada di **al-A'raf 7:158**.",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"an-Nisa' ayat 64\". Menurut Qur'an Shamela, ayat ini **an-Nisa' 4:65**. **[Penyunting edisi]** menyebut ayat ini turun tentang seorang dari Anshar yang berselisih dengan az-Zubair soal air untuk mengairi tanah; sebab turun ini tidak saya cek.",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Cocok dengan Qur'an Shamela: al-Ahzab 33:21. Teks Arab Qadhi 'Iyadh memotong ayat sampai «dan hari akhir»; **[Penyunting edisi]** menambahkan lanjutannya «dan ia banyak mengingat Allah». **[Syarah]** al-Qari menjelaskan *yarju Allah* sebagai mengharap pahala-Nya atau pertemuan dengan-Nya (ID 9918, ص ٢/ ١٧). Terjemah saya biarkan literal, «mengharap Allah».",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke catatan biografi di halaman lain kitab (jilid 1 hlm. 78). **[Syarah]** al-Qari: ini at-Tirmidzi al-Hakim, bukan penulis *al-Jami'* (ID 9918, ص ٢/ ١٧).",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi Sahl bin 'Abdullah di halaman lain (jilid 1 hlm. 58).",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** \"Ayat yang lain\" adalah QS Ali 'Imran 3:31 di atas.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Diriwayatkan dalam tafsir Ibnu al-Mundzir. **[Belum diverifikasi]** Tidak saya telusuri ke kitab itu.",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari mengutip ad-Dilji: \"Aku tidak tahu siapa yang meriwayatkannya\" dan menjelaskan Ka'b bin al-Asyraf sebagai seorang Yahudi (ID 9918, ص ٢/ ١٨). Karena itu riwayat sebab turun ini ditandai **[Belum diverifikasi]**.",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi az-Zajjaj di halaman lain (jilid 1 hlm. 88).",
+     "f": false,
+     "x": true
+    },
+    "11": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Penyair disebut berbeda-beda: al-Mahmud bin al-Hasan al-Warraq (menurut *Zahr al-Adab* karya al-Hushri), atau al-Manshur al-Faqih, atau Rabi'ah al-'Adawiyyah, dan dalam *Ihya'* disebut 'Abdullah bin al-Mubarak. **[Syarah]** al-Qari juga menyebut Rabi'ah dan Ibnu al-Mubarak, serta memuat variasi naskah *fil-qiyas* / *fil-fi'al* (ID 9918, ص ٢/ ١٨). **[Teks]** Terjemah mengikuti *fil-qiyas* seperti tercetak.",
+     "f": false,
+     "x": true
+    },
+    "12": {
+     "l": "syarah",
+     "t": "**[Syarah]** Soal sifat Allah: al-Qari membedakan: \"rahmat-Nya dengan memberi nikmat termasuk sifat perbuatan, dan kehendak-Nya akan kebaikan termasuk sifat dzat\"; setelah menyebut ucapan al-Qusyairi ia berkata \"wal-azhhar ma qaddamnah\" (yang lebih jelas adalah apa yang telah kami kemukakan) (ID 9918, ص ٢/ ١٨–١٩). Ini keterangan **[Syarah]**, bukan pendapat Qadhi 'Iyadh. Saya tidak memberi keputusan akidah; hanya melaporkan bahwa al-Qari memilih pembagian itu.",
+     "f": false,
+     "x": true
+    },
+    "13": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Mencatat latar hadis ini: 'Abdurrahman bin 'Amr as-Sulami dan Hujr menemui al-'Irbadh dan al-'Irbadh bercerita bahwa Rasulullah ﷺ salat Subuh bersama mereka lalu memberi nasihat yang membuat mata menangis dan hati bergetar; ada yang berkata \"seakan ini nasihat orang yang berpamitan\", maka beliau berwasiat tentang takwa, mendengar dan taat, lalu menyebut sunnah. Penyunting juga menyebut hadis ini diriwayatkan Abu Dawud (dari Ahmad bin Hanbal dari al-Walid bin Muslim), at-Tirmidzi, dan Ibnu Majah. **[Belum diverifikasi]** Tidak saya cek ke kitab-kitab itu.",
+     "f": false,
+     "x": true
+    },
+    "14": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Nawajidz*: gigi geraham paling belakang (atau taring); ungkapan kiasan untuk bersungguh-sungguh berpegang.",
+     "f": false,
+     "x": true
+    },
+    "15": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari menjelaskan *muhdatsat* sebagai \"apa yang tidak dikenal dari Kitab, sunnah, ataupun ijmak umat\", dan menambahkan bahwa dari keumuman \"setiap bid'ah adalah kesesatan\" dikecualikan *bid'ah hasanah* dengan dalil hadis \"man sanna sunnatan hasanatan falahu ajruha\" (ID 9918, ص ٢/ ١٩). Ini penjelasan al-Qari; saya sampaikan apa adanya dan tidak memilih di antara pandangan ulama lain tentang batasan bid'ah. **[Belum diverifikasi]** Penjelasan ulama lain tentang bid'ah belum saya telusuri.",
+     "f": false,
+     "x": true
+    },
+    "16": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Diriwayatkan Muslim (hadis Jabir). Redaksi \"kullu dhalalatin fin-nar\" tidak ada pada hadis al-'Irbadh.",
+     "f": false,
+     "x": true
+    },
+    "17": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Diriwayatkan asy-Syafi'i dalam *al-Umm*, dan Abu Dawud, at-Tirmidzi, Ibnu Majah; penyunting menyebutnya sahih. Ini klaim penyunting edisi, tidak saya nilai. *Arikah* (dipan) dan penjelasan *la ulfayanna* dari penyunting edisi.",
+     "f": false,
+     "x": true
+    },
+    "18": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** *Tanazzaha* \"menjauhi karena merasa lebih bersih/lebih saleh\". Terjemah \"menjauhi\" mengikuti arah hadis; edisi tidak memberi catatan khusus pada kata ini.",
+     "f": false,
+     "x": true
+    },
+    "19": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Hadis ini ada dalam dua kitab *Shahih*, dan redaksi yang dibawakan Qadhi 'Iyadh adalah dari al-Bukhari. Tidak saya cek.",
+     "f": false,
+     "x": true
+    },
+    "20": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari menjelaskan \"al-mutakhallifin 'anhu\" sebagai mereka yang tertinggal dari beliau \"dalam peperangan-peperangan beliau\" (ID 9918, ص ٢/ ١٧). Teks Qadhi 'Iyadh hanya menyebut \"tertinggal dari beliau\".",
+     "f": false,
+     "x": true
+    },
+    "21": {
+     "l": "syarah",
+     "t": "**[Syarah]** Dalam teks Arab, kalimat \"wa anna sihhata imanihim...\" berdiri sendiri tanpa kata kerja. al-Qari menjelaskan bahwa Allah \"memberi tahu dalam firman-Nya *fa la wa rabbika...* bahwa sahnya iman mereka...\" (ID 9918, ص ٢/ ١٧). Kata \"Dia memberi tahu\" pada terjemah di atas mengikuti penjelasan itu, bukan kata dalam teks.",
+     "f": false,
+     "x": true
+    }
+   }
+  },
+  "q1-b1-p1": {
+   "id": "q1-b1-p1",
+   "num": "Pasal 1",
+   "judul": "Pujian Allah kepada beliau ﷺ (dengan Mukadimah Bagian Pertama)",
+   "ar": null,
+   "sub": null,
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 1: \"Mukadimah Bagian Pertama\" (jilid 1 hlm. 45–47, page_id 37–39), pengantar Bab 1 (hlm. 49, page_id 40), dan Pasal 1 Bab 1 sampai ayat ke-3:164 (hlm. 51–53, page_id 41–43).",
+    "Catatan penamaan: bagian pembuka Qism 1 dalam kitab disebut \"Muqaddimah al-Qism al-Awwal\". Saya tulis \"Mukadimah Bagian Pertama\" supaya tidak tertukar dengan kotak PENGANTAR (lapisan refleksi dari saya).",
+    "Gaya: mengikuti style guide dan glossary (v2), dengan bahasa yang sudah dibersihkan dari pola literal seperti pada v3 Sampel 4."
+   ],
+   "pengantar": "Sebelum bercerita tentang akhlak dan mukjizat Nabi ﷺ, Qadhi 'Iyadh mengingatkan lebih dulu bahwa semuanya datang dari Allah: Dia yang memberi, Dia pula yang memuji. Kita membacanya dengan hati yang merasa bahwa segala keindahan pada diri beliau adalah karunia.",
+   "sections": [
+    {
+     "h": "1. Mukadimah Bagian Pertama: kemuliaan yang tak terhimpun",
+     "pre": [],
+     "ar": [
+      "الْقِسْمُ الْأَوَّلُ فِي تَعْظِيمِ الْعَلِيِّ الْأَعْلَى لِقَدْرِ النَّبِيِّ الْمُصْطَفَى ﷺ قَوْلًا وَفِعْلًا",
+      "مُقَدِّمَةُ الْقِسْمِ الْأَوَّلِ",
+      "قَالَ الْفَقِيهُ الْقَاضِي الْإِمَامُ أَبُو الْفَضْلِ رَحِمَهُ اللَّهُ: لَا خَفَاءَ عَلَى مَنْ مَارَسَ شَيْئًا مِنَ الْعِلْمِ، أَوْ خُصَّ بِأَدْنَى لَمْحَةٍ مِنَ الْفَهْمِ، بِتَعْظِيمِ اللَّهِ قَدْرَ نَبِيِّنَا ﷺ، وَخُصُوصِهِ إِيَّاهُ بِفَضَائِلَ وَمَحَاسِنَ وَمَنَاقِبَ لَا تَنْضَبِطُ لِزِمَامٍ، وَتَنْوِيهِهِ مِنْ عَظِيمِ قَدْرِهِ بِمَا تَكِلُّ عَنْهُ الْأَلْسِنَةُ وَالْأَقْلَامُ؛ فَمِنْهَا مَا صَرَّحَ بِهِ تَعَالَى فِي كِتَابِهِ، وَنَبَّهَ بِهِ عَلَى جَلِيلِ نِصَابِهِ، وَأَثْنَى بِهِ عَلَيْهِ مِنْ أَخْلَاقِهِ وَآدَابِهِ، وَحَضَّ الْعِبَادَ عَلَى الْتِزَامِهِ وَتَقَلُّدِ إِيجَابِهِ. فَكَانَ ﷻ هُوَ الَّذِي تَفَضَّلَ وَأَوْلَى، ثُمَّ مَدَحَ بِذَلِكَ وَأَثْنَى، ثُمَّ أَثَابَ عَلَيْهِ الْجَزَاءَ الْأَوْفَى، فَلَهُ الْفَضْلُ بَدْءًا وَعَوْدًا، وَالْحَمْدُ أُولَى وَأُخْرَى.",
+      "وَمِنْهَا مَا أَبْرَزَهُ لِلْعِيَانِ مِنْ خَلْقِهِ عَلَى أَتَمِّ وُجُوهِ الْكَمَالِ وَالْجَلَالِ، وَتَخْصِيصِهِ بِالْمَحَاسِنِ الْجَمِيلَةِ، وَالْأَخْلَاقِ الْحَمِيدَةِ، وَالْمَذَاهِبِ الْكَرِيمَةِ، وَالْفَضَائِلِ الْعَدِيدَةِ، وَتَأْيِيدِهِ بِالْمُعْجِزَاتِ الْبَاهِرَةِ، وَالْبَرَاهِينِ الْوَاضِحَةِ، وَالْكَرَامَاتِ الْبَيِّنَةِ الَّتِي شَاهَدَهَا مَنْ عَاصَرَهُ، وَرَآهَا مَنْ أَدْرَكَهُ، وَعَلِمَهَا عِلْمَ يَقِينٍ مَنْ جَاءَ بَعْدَهُ، حَتَّى انْتَهَى عِلْمُ حَقِيقَةِ ذَلِكَ إِلَيْنَا، وَفَاضَتْ أَنْوَارُهُ عَلَيْنَا ﷺ."
+     ],
+     "tr": [
+      "**Bagian pertama: Pengagungan Yang Mahatinggi atas kedudukan Nabi, al-Musthafa ﷺ, dengan ucapan dan perbuatan**",
+      "**Mukadimah Bagian Pertama**",
+      "Al-Faqih al-Qadhi al-Imam Abu al-Fadhl, rahimahullah, berkata[^1]:",
+      "Tidak tersembunyi bagi siapa pun yang pernah bergelut dengan sedikit ilmu, atau yang dikhususkan dengan secercah pemahaman, bahwa Allah mengagungkan kedudukan Nabi kita ﷺ. Dia mengkhususkan beliau dengan keutamaan, kebaikan, dan kemuliaan yang tak terhimpun dalam satu ikatan[^2], dan Dia meninggikan kedudukan beliau yang agung dengan cara yang membuat lisan dan pena kehabisan daya.",
+      "Sebagian di antaranya telah Allah ta'ala nyatakan dalam kitab-Nya. Di sana Dia menunjukkan luhurnya martabat beliau, memuji akhlak dan adab beliau, dan mendorong hamba-hamba-Nya agar berpegang padanya serta memikul kewajibannya[^3]. Maka Dialah ﷻ yang memberi karunia dan kebaikan, lalu memuji dan menyanjung karena itu, lalu membalasnya dengan balasan yang paling sempurna[^4]. Bagi-Nya karunia di awal dan di akhir, dan bagi-Nya pujian pada yang pertama dan yang terakhir[^5].",
+      "Sebagian lagi adalah apa yang Dia tampakkan di hadapan mata dari kejadian beliau[^6], dalam bentuk kesempurnaan dan keagungan yang paling lengkap. Dia mengkhususkan beliau dengan kebaikan yang indah, akhlak yang terpuji, jalan hidup yang mulia[^7], dan keutamaan yang banyak. Dia menguatkan beliau dengan mukjizat yang gemilang, bukti yang terang, dan karamah yang nyata. Semua itu disaksikan oleh orang yang semasa dengan beliau[^8], dilihat oleh orang yang menjumpai beliau, dan diketahui sebagai ilmu yakin oleh orang-orang sesudahnya, hingga ilmu tentang hakikatnya sampai kepada kita, dan cahayanya melimpah atas kita ﷺ."
+     ]
+    },
+    {
+     "h": "2. Malam Isra': Buraq dan kemuliaan yang mengalahkan keengganan",
+     "pre": [],
+     "ar": [
+      "عَنْ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ أَنَّ النَّبِيَّ ﷺ أُتِيَ بِالْبُرَاقِ لَيْلَةَ أُسْرِيَ بِهِ مُلْجَمًا مُسْرَجًا فَاسْتَصْعَبَ عَلَيْهِ، فَقَالَ لَهُ جِبْرِيلُ: أَبِمُحَمَّدٍ تَفْعَلُ هَذَا؟ فَمَا رَكِبَكَ أَحَدٌ أَكْرَمُ عَلَى اللَّهِ مِنْهُ. قَالَ: فَارْفَضَّ عَرَقًا."
+     ],
+     "tr": [
+      "Dari Anas radhiyallahu 'anhu[^9]: pada malam Isra', Nabi ﷺ didatangkan kepadanya al-Buraq[^10], sudah berkekang dan berpelana. Buraq itu menolak untuk dinaiki[^11]. Maka Jibril berkata kepadanya, «Kepada Muhammad engkau berbuat begini? Tak seorang pun yang pernah menungganimu lebih mulia di sisi Allah daripada dia.» Ia[^12] berkata: Maka Buraq itu bersimbah keringat."
+     ]
+    },
+    {
+     "h": "3. Bab pertama: pujian Allah kepada beliau",
+     "pre": [],
+     "ar": [
+      "الْبَابُ الْأَوَّلُ فِي ثَنَاءِ اللَّهِ تَعَالَى عَلَيْهِ وَإِظْهَارِهِ عَظِيمَ قَدْرِهِ لَدَيْهِ",
+      "اعْلَمْ أَنَّ فِي كِتَابِ اللَّهِ عَزَّ وَجَلَّ آيَاتٍ كَثِيرَةً مُفْعَمَةً بِجَمِيلِ ذِكْرِ الْمُصْطَفَى وَعَدِّ مَحَاسِنِهِ وَتَعْظِيمِ أَمْرِهِ وَتَنْوِيهِ قَدْرِهِ، اعْتَمَدْنَا مِنْهَا عَلَى مَا ظَهَرَ مَعْنَاهُ وَبَانَ فَحْوَاهُ، وَجَمَعْنَا ذَلِكَ فِي عَشَرَةِ فُصُولٍ."
+     ],
+     "tr": [
+      "**Bab pertama: Pujian Allah ta'ala kepada beliau dan penampakan keagungan kedudukan beliau di sisi-Nya**",
+      "Ketahuilah bahwa dalam Kitab Allah 'azza wa jalla terdapat banyak ayat yang penuh dengan sebutan indah tentang al-Musthafa, perincian kebaikannya, pengagungan urusannya, dan peninggian kedudukannya. Kami bersandar pada ayat-ayat yang maknanya jelas dan maksudnya terang, dan kami himpun dalam sepuluh pasal."
+     ]
+    },
+    {
+     "h": "4. Pasal 1: ayat-ayat yang datang sebagai pujian dan perincian kebaikan beliau",
+     "pre": [],
+     "ar": [
+      "الْفَصْلُ الْأَوَّلُ فِيمَا جَاءَ مِنْ ذَلِكَ مَجِيءَ الْمَدْحِ وَالثَّنَاءِ وَتَعْدَادِ الْمَحَاسِنِ",
+      "كَقَوْلِهِ تَعَالَى: «لَقَدْ جَاءَكُمْ رَسُولٌ مِنْ أَنْفُسِكُمْ» الْآيَةَ. قَالَ السَّمَرْقَنْدِيُّ: وَقَرَأَ بَعْضُهُمْ «مِنْ أَنْفَسِكُمْ» بِفَتْحِ الْفَاءِ، وَقِرَاءَةُ الْجُمْهُورِ بِالضَّمِّ.",
+      "قَالَ الْقَاضِي أَبُو الْفَضْلِ: أَعْلَمَ اللَّهُ تَعَالَى الْمُؤْمِنِينَ، أَوِ الْعَرَبَ أَوْ أَهْلَ مَكَّةَ، أَوْ جَمِيعَ النَّاسِ عَلَى اخْتِلَافِ الْمُفَسِّرِينَ مِنَ الْمُوَاجَهِ بِهَذَا الْخِطَابِ، أَنَّهُ بَعَثَ فِيهِمْ رَسُولًا مِنْ أَنْفُسِهِمْ يَعْرِفُونَهُ، وَيَتَحَقَّقُونَ مَكَانَهُ، وَيَعْلَمُونَ صِدْقَهُ وَأَمَانَتَهُ، فَلَا يَتَّهِمُونَهُ بِالْكَذِبِ وَتَرْكِ النَّصِيحَةِ لَهُمْ لِكَوْنِهِ مِنْهُمْ، وَأَنَّهُ لَمْ تَكُنْ قَبِيلَةٌ فِي الْعَرَبِ إِلَّا وَلَهَا عَلَى رَسُولِ اللَّهِ ﷺ وِلَادَةٌ أَوْ قَرَابَةٌ. وَهُوَ عِنْدَ ابْنِ عَبَّاسٍ وَغَيْرِهِ مَعْنَى قَوْلِهِ تَعَالَى: «إِلَّا الْمَوَدَّةَ فِي الْقُرْبَى»، وَكَوْنِهِ مِنْ أَشْرَفِهِمْ وَأَرْفَعِهِمْ وَأَفْضَلِهِمْ عَلَى قِرَاءَةِ الْفَتْحِ، وَهَذِهِ نِهَايَةُ الْمَدْحِ.",
+      "ثُمَّ وَصَفَهُ بَعْدُ بِأَوْصَافٍ حَمِيدَةٍ، وَأَثْنَى عَلَيْهِ بِمَحَامِدَ كَثِيرَةٍ، مِنْ حِرْصِهِ عَلَى هِدَايَتِهِمْ وَرُشْدِهِمْ وَإِسْلَامِهِمْ، وَشِدَّةِ مَا يُعْنِتُهُمْ وَيَضُرُّ بِهِمْ فِي دُنْيَاهُمْ وَأُخْرَاهُمْ، وَعِزَّتِهِ عَلَيْهِ، وَرَأْفَتِهِ وَرَحْمَتِهِ بِمُؤْمِنِهِمْ. قَالَ بَعْضُهُمْ: أَعْطَاهُ اسْمَيْنِ مِنْ أَسْمَائِهِ: رَءُوفٌ رَحِيمٌ. وَمِثْلُهُ فِي الْآيَةِ الْأُخْرَى: «لَقَدْ مَنَّ اللَّهُ عَلَى الْمُؤْمِنِينَ إِذْ بَعَثَ فِيهِمْ رَسُولًا مِنْ أَنْفُسِهِمْ» الْآيَةَ."
+     ],
+     "tr": [
+      "**Pasal pertama: Ayat-ayat yang datang sebagai pujian, sanjungan, dan perincian kebaikan beliau**",
+      "Seperti firman Allah ta'ala: «Sungguh telah datang kepada kalian seorang rasul dari kalangan kalian sendiri...» (QS at-Taubah [9]: 128, sampai akhir ayat)[^13].",
+      "as-Samarqandi[^14] berkata: Sebagian ulama membacanya «min anfasikum», dengan fathah pada huruf fa', sedangkan bacaan jumhur dengan dhammah[^15].",
+      "Al-Qadhi Abu al-Fadhl berkata: Allah ta'ala memberi tahu orang-orang mukmin, atau orang Arab, atau penduduk Makkah, atau seluruh manusia, menurut perbedaan para mufasir tentang siapa yang diajak bicara dengan khitab ini, bahwa Dia mengutus kepada mereka seorang rasul dari kalangan mereka sendiri. Mereka mengenalnya, mengetahui kedudukannya, dan mengetahui kejujuran dan amanahnya. Karena itu mereka tidak menuduhnya berdusta atau tidak tulus kepada mereka, sebab beliau berasal dari mereka. Dan tak ada satu pun kabilah Arab melainkan memiliki hubungan kelahiran atau kekerabatan dengan Rasulullah ﷺ[^16].",
+      "Itulah, menurut Ibnu 'Abbas dan lainnya, makna firman Allah ta'ala «kecuali kasih sayang dalam kekerabatan» (QS asy-Syura [42]: 23)[^17]. Menurut bacaan fathah, beliau juga termasuk yang paling mulia, paling tinggi, dan paling utama di antara mereka. Dan ini puncak pujian.",
+      "Kemudian Dia menyifati beliau dengan sifat-sifat terpuji, dan menyanjung beliau dengan banyak pujian: kesungguhan beliau atas petunjuk dan kebenaran jalan mereka serta keislaman mereka; betapa berat bagi beliau apa pun yang menyusahkan dan merugikan mereka di dunia dan akhirat; dan belas kasih serta rahmat beliau kepada orang-orang beriman di antara mereka.",
+      "Sebagian ulama berkata[^18]: Allah memberi beliau dua nama dari nama-nama-Nya, yaitu *ra'uf* (amat belas kasih) dan *rahim* (penyayang). Semakna dengan itu, dalam ayat yang lain: «Sungguh Allah telah memberi karunia kepada orang-orang beriman ketika Dia mengutus kepada mereka seorang rasul dari kalangan mereka sendiri...» (QS Ali 'Imran [3]: 164, sampai akhir ayat)[^19].",
+      "*(Sampel berhenti di sini. Pasal 1 berlanjut dengan ayat-ayat lain; tidak diterjemahkan dalam sampel ini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "teks",
+     "t": "**[Teks]** Edisi mencatat variasi naskah: «al-Faqih al-Qadhi al-Imam Abu al-Fadhl, *wafaqahullah wa saddadah*» (semoga Allah memberinya taufik dan meluruskannya). **[Syarah]** al-Qari: bentuk \"rahimahullah\" menunjukkan kalimat itu ditambahkan oleh pihak lain, sedangkan bentuk \"wafaqahullah wa saddadah\" menunjukkan itu perkataan penulis sendiri, namun tidak cocok dengan sebutan \"al-Imam\" (ID 9918, ص ١/ ٣٣). Terjemah mengikuti teks yang tercetak di edisi kita.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "teks",
+     "t": "**[Teks]** *Lazimam*. **[Penyunting edisi]** *zimam* ialah tali pengikat; maksudnya hal itu tidak bisa dihimpun dalam satu kitab. **[Syarah]** al-Qari: *zimam* adalah tali kekang unta yang dimasukkan ke cincin di hidungnya; maksudnya, tak ada \"pengendali\" yang bisa membatasi atau menghitung semuanya (ID 9918, ص ١/ ٣٣). Kata \"ikatan\" pada terjemah adalah ringkasan dari keduanya.",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Dua ungkapan (\"mendorong untuk berpegang padanya\" dan \"memikul kewajibannya\") menunjuk dua golongan perintah: yang dianjurkan (*mustahab*) dan yang diwajibkan; *taqallud* asalnya memakaikan kalung di leher, lalu dipinjam untuk arti \"mengikatkan diri pada kewajiban\".",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "syarah",
+     "t": "**[Syarah]** Dalam teks yang dijelaskan al-Qari, sesudah «memberi karunia dan kebaikan» ada tambahan frasa «lalu menyucikan dan membersihkan» (*tsumma thahhara wa zakka*) sebelum «lalu memuji». Al-Qari menolak penjelasan ad-Dilji «menyucikan dari penyembahan berhala» sebagai tidak pantas bagi kedudukan beliau (ID 9918, ص ١/ ٣٤). Edisi 23645 tidak memuat frasa itu. **[Penerjemah]** Ini perbedaan naskah yang nyata; terjemah mengikuti edisi kita dan frasa itu belum saya masukkan.",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "teks",
+     "t": "**[Teks]** Penyunting edisi mencatat variasi naskah: «wal-hamdu lillahi ula wa ukhra» (dan pujian bagi Allah di awal dan di akhir), dan menilainya lebih tepat. **[Syarah]** al-Qari menjelaskan *ula wa ukhra* sebagai \"di dunia dan di akhirat\" dan menyebutkan ia juga dapat dibaca sebagai bentuk *ism tafdhil*. Terjemah saya tetap literal (\"pada yang pertama dan yang terakhir\").",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari menegaskan *khalqihi* dibaca dengan fathah (kejadian/rupa lahiriah), bukan dhammah (akhlak), karena yang dimaksud adalah *shama'il* (ciri-ciri) yang tampak (ID 9918, ص ١/ ٣٤).",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "teks",
+     "t": "**[Teks]** Edisi kita membaca *al-madzahib al-karimah* (\"jalan hidup yang mulia\"). **[Syarah]** al-Qari membacanya *al-madzami al-karimah* dan menafsirkannya \"perkataan yang diridhai\" (ID 9918, ص ١/ ٣٤). Perbedaan naskah ini belum saya selesaikan; terjemah mengikuti edisi kita.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "teks",
+     "t": "**[Teks]** Variasi naskah: «*'asharaha*» (yang menjumpai hal-hal itu) bukan «*'asharahu*» (yang semasa dengan beliau), dan «*adrakaha*» bukan «*adrakahu*». Penyunting edisi menyebut yang pertama kembali pada \"karamah-karamah\".",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Memberi biografi Anas bin Malik (penjelasannya tidak saya ulangi). Disebutkan bahwa hadis ini diriwayatkan penulis dari jalur at-Tirmidzi. **[Belum diverifikasi]** Tidak saya cek ke kitab at-Tirmidzi, dan saya tidak menilai statusnya.",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Al-Buraq* dinamai demikian karena cepatnya berlari seperti kilat; hewan yang lebih kecil dari baghal dan lebih besar dari keledai, yang meletakkan telapaknya di ujung pandangannya, seperti dalam hadis sahih. **[Syarah]** al-Qari memuat beberapa riwayat deskripsi fisik al-Buraq yang berbeda-beda; karena sumber dan statusnya tidak dijelaskan oleh Qadhi 'Iyadh, saya tidak menerjemahkan deskripsi itu.",
+     "f": false,
+     "x": true
+    },
+    "11": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Istash'aba*: ketika beliau ingin menaikinya, ia tidak tenang sampai beliau menungganginya. **[Syarah]** al-Qari menyebut beberapa alasan yang dikemukakan ulama: lamanya masa tanpa nabi, atau karena belum ada yang pernah menungganginya, atau karena ia bangga dan gembira akan ditunggangi (ID 9918, ص ١/ ٣٦). Teks Qadhi 'Iyadh tidak menyebut alasan; terjemah tidak memilih salah satunya.",
+     "f": false,
+     "x": true
+    },
+    "12": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Pada kata \"Ia berkata\" (*qala*) ada ketidakpastian siapa yang berbicara: Nabi ﷺ, Anas, atau perawi di bawah Anas. **[Syarah]** al-Qari: \"Nabi ﷺ atau Anas, sebagai riwayat dari beliau\" (ID 9918, ص ١/ ٣٦). *Irfadda*: mengalir (keringatnya).",
+     "f": false,
+     "x": true
+    },
+    "13": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"at-Taubah 128\"; cocok dengan Qur'an Shamela (9:128).",
+     "f": false,
+     "x": true
+    },
+    "14": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Abu al-Laits as-Samarqandi (w. 373 H), seorang faqih Hanafi pengarang tafsir dan *Tanbih al-Ghafilin*. Keterangan biografi ini dari penyunting edisi.",
+     "f": false,
+     "x": true
+    },
+    "15": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Bacaan *anfasikum* (fathah) disebut *syadzdzah*; diriwayatkan dari Fathimah dan 'Aisyah radhiyallahu 'anhuma, dibaca oleh 'Ikrimah dan Ibnu Muhaisin, dan dalam *al-Mustadrak* al-Hakim disebut dari Ibnu 'Abbas bahwa Nabi ﷺ membacanya demikian. **[Belum diverifikasi]** Tidak saya cek ke sumber-sumbernya.",
+     "f": false,
+     "x": true
+    },
+    "16": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Wiladah* = kekerabatan dekat; *qarabah* = kekerabatan jauh; maksud keduanya: di tiap kabilah Arab ada ayah, kakek, atau ibu beliau. Riwayat \"tak ada kabilah di Arab...\" disebut dikeluarkan Abu Nu'aim dalam *ad-Dala'il* dari jalur al-Kalbi, dari Abu Shalih, dari Ibnu 'Abbas. **[Belum diverifikasi]** Tidak saya cek.",
+     "f": false,
+     "x": true
+    },
+    "17": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Cocok dengan Qur'an Shamela: asy-Syura 42:23. **[Penyunting edisi]** Mencetak \"asy-Syura 23\". *Al-qurba* di ayat ini ditafsirkan Ibnu 'Abbas sebagaimana di teks; saya tidak menelusuri tafsir lain tentang makna kata itu.",
+     "f": false,
+     "x": true
+    },
+    "18": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Orang yang disebut \"sebagian ulama\" adalah al-Husain bin al-Fadhl. Keterangan ini dari penyunting edisi.",
+     "f": false,
+     "x": true
+    },
+    "19": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Cocok dengan Qur'an Shamela: Ali 'Imran 3:164.",
+     "f": false,
+     "x": true
+    }
+   }
+  },
+  "q1-b1-p2": {
+   "id": "q1-b1-p2",
+   "num": "Pasal 2",
+   "judul": "Nabi sebagai saksi, dan sifat beliau ﷺ dalam Taurat",
+   "ar": "الْفَصْلُ الثَّانِي فِي وَصْفِهِ تَعَالَى لَهُ بِالشَّهَادَةِ وَمَا يَتَعَلَّقُ بِهَا مِنَ الثَّنَاءِ وَالْكَرَامَةِ",
+   "sub": "Pasal kedua: Allah ta'ala menyifati beliau sebagai saksi, dan sanjungan serta kemuliaan yang berkaitan dengannya",
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 1, Bab 1, Pasal 2. Jilid 1 hlm. 71–74 (page_id 61–64). Berhenti sebelum \"Wa fi hadits akhar\" (riwayat berikutnya, hlm. 74)."
+   ],
+   "pengantar": "Pasal ini menunjukkan bagaimana Allah menyifati Nabi ﷺ: sebagai saksi, pembawa kabar gembira, pemberi peringatan, penyeru, dan pelita. Riwayat yang menyusul bukan sekadar daftar sifat, melainkan potret akhlak yang kita rasakan lembut. Kita membacanya pelan-pelan, sambil bertanya dalam hati, sifat mana yang masih jauh dari diri kita.",
+   "sections": [
+    {
+     "h": "1. Lima sifat dalam satu ayat",
+     "pre": [],
+     "ar": [
+      "قَالَ اللَّهُ تَعَالَى: «يَا أَيُّهَا النَّبِيُّ إِنَّا أَرْسَلْنَاكَ شَاهِدًا وَمُبَشِّرًا وَنَذِيرًا» الْآيَةَ. جَمَعَ اللَّهُ تَعَالَى لَهُ فِي هَذِهِ الْآيَةِ ضُرُوبًا مِنْ رُتَبِ الْأَثَرَةِ، وَجُمْلَةَ أَوْصَافٍ مِنَ الْمِدْحَةِ، فَجَعَلَهُ «شَاهِدًا» عَلَى أُمَّتِهِ لِنَفْسِهِ بِإِبْلَاغِهِمُ الرِّسَالَةَ، وَهِيَ مِنْ خَصَائِصِهِ ﷺ. «وَمُبَشِّرًا» لِأَهْلِ طَاعَتِهِ، «وَنَذِيرًا» لِأَهْلِ مَعْصِيَتِهِ، «وَدَاعِيًا» إِلَى تَوْحِيدِهِ وَعِبَادَتِهِ، «وَسِرَاجًا مُنِيرًا» يُهْتَدَى بِهِ لِلْحَقِّ."
+     ],
+     "tr": [
+      "Allah ta'ala berfirman: «Wahai Nabi, sesungguhnya Kami mengutusmu sebagai saksi, pembawa kabar gembira, dan pemberi peringatan...» (QS al-Ahzab [33]: 45, sampai akhir ayat)[^1]",
+      "Dalam ayat ini Allah ta'ala menghimpun bagi beliau berbagai tingkat kekhususan[^2] dan sejumlah sifat pujian. Dia menjadikan beliau «saksi» atas umatnya, yaitu atas diri beliau sendiri dalam menyampaikan risalah kepada mereka[^3]. Itu termasuk kekhususan beliau ﷺ.",
+      "«Pembawa kabar gembira» bagi orang yang taat kepada-Nya, «pemberi peringatan» bagi orang yang bermaksiat kepada-Nya, «penyeru» kepada tauhid dan ibadah kepada-Nya, dan «pelita yang menerangi» yang dengannya orang diberi petunjuk menuju kebenaran."
+     ]
+    },
+    {
+     "h": "2. Sifat beliau dalam Taurat, menurut 'Abdullah bin 'Amr",
+     "pre": [],
+     "ar": [
+      "عَنْ عَطَاءِ بْنِ يَسَارٍ قَالَ: لَقِيتُ عَبْدَ اللَّهِ بْنَ عَمْرِو بْنِ الْعَاصِ فَقُلْتُ: أَخْبِرْنِي عَنْ صِفَةِ رَسُولِ اللَّهِ ﷺ. قَالَ: أَجَلْ، وَاللَّهِ إِنَّهُ لَمَوْصُوفٌ فِي التَّوْرَاةِ بِبَعْضِ صِفَتِهِ فِي الْقُرْآنِ: «يَا أَيُّهَا النَّبِيُّ إِنَّا أَرْسَلْنَاكَ شَاهِدًا وَمُبَشِّرًا وَنَذِيرًا»، وَحِرْزًا لِلْأُمِّيِّينَ، أَنْتَ عَبْدِي وَرَسُولِي، سَمَّيْتُكَ الْمُتَوَكِّلَ، لَيْسَ بِفَظٍّ وَلَا غَلِيظٍ وَلَا صَخَّابٍ فِي الْأَسْوَاقِ، وَلَا يَدْفَعُ بِالسَّيِّئَةِ السَّيِّئَةَ، وَلَكِنْ يَعْفُو وَيَغْفِرُ، وَلَنْ يَقْبِضَهُ اللَّهُ حَتَّى يُقِيمَ بِهِ الْمِلَّةَ الْعَوْجَاءَ بِأَنْ يَقُولُوا لَا إِلَهَ إِلَّا اللَّهُ، وَيَفْتَحَ بِهِ أَعْيُنًا عُمْيًا وَآذَانًا صُمًّا وَقُلُوبًا غُلْفًا."
+     ],
+     "tr": [
+      "Dari 'Atha' bin Yasar[^4], ia berkata: Aku bertemu 'Abdullah bin 'Amr bin al-'Ash[^5], lalu kukatakan, «Ceritakan kepadaku tentang sifat Rasulullah ﷺ.»",
+      "Ia menjawab, «Baik[^6]. Demi Allah, beliau memang disifati dalam Taurat dengan sebagian sifatnya dalam Al-Qur'an: *Wahai Nabi, sesungguhnya Kami mengutusmu sebagai saksi, pembawa kabar gembira, dan pemberi peringatan*[^7], dan sebagai pelindung bagi kaum ummi[^8]. *Engkau hamba-Ku dan rasul-Ku. Aku menamaimu al-Mutawakkil* (yang bertawakal). *Beliau bukan orang yang kasar dan bukan pula keras hati, bukan orang yang suka berteriak di pasar-pasar, dan tidak membalas keburukan dengan keburukan, tetapi memaafkan dan mengampuni.* Allah tidak akan mewafatkannya sampai Dia meluruskan dengannya agama yang bengkok, yaitu sampai mereka mengucapkan *la ilaha illallah*, dan dengannya Dia membuka mata yang buta, telinga yang tuli, dan hati yang tertutup.»[^9]",
+      "وَذَكَرَ مِثْلَهُ عَنْ عَبْدِ اللَّهِ بْنِ سَلَامٍ وَكَعْبِ الْأَحْبَارِ.",
+      "**Terjemah:**",
+      "Hal serupa disebutkan pula dari 'Abdullah bin Salam[^10] dan Ka'b al-Ahbar[^11]."
+     ]
+    },
+    {
+     "h": "3. Riwayat dari Ibnu Ishaq: sifat yang lebih terperinci",
+     "pre": [],
+     "ar": [
+      "وَفِي بَعْضِ طُرُقِهِ عَنِ ابْنِ إِسْحَاقَ: وَلَا صَخِبٍ فِي الْأَسْوَاقِ، وَلَا مُتَزَيِّنٍ بِالْفُحْشِ، وَلَا قَوَّالٍ لِلْخَنَا، أُسَدِّدُهُ لِكُلِّ جَمِيلٍ، وَأَهَبُ لَهُ كُلَّ خُلُقٍ كَرِيمٍ، وَأَجْعَلُ السَّكِينَةَ لِبَاسَهُ، وَالْبِرَّ شِعَارَهُ، وَالتَّقْوَى ضَمِيرَهُ، وَالْحِكْمَةَ مَعْقُولَهُ، وَالصِّدْقَ وَالْوَفَاءَ طَبِيعَتَهُ، وَالْعَفْوَ وَالْمَعْرُوفَ خُلُقَهُ، وَالْعَدْلَ سِيرَتَهُ، وَالْحَقَّ شَرِيعَتَهُ، وَالْهُدَى إِمَامَهُ، وَالْإِسْلَامَ مِلَّتَهُ، وَأَحْمَدَ اسْمَهُ. أَهْدِي بِهِ بَعْدَ الضَّلَالَةِ، وَأُعَلِّمُ بِهِ بَعْدَ الْجَهَالَةِ، وَأَرْفَعُ بِهِ بَعْدَ الْخَمَالَةِ، وَأُسَمِّي بِهِ بَعْدَ النُّكْرَةِ، وَأُكَثِّرُ بِهِ بَعْدَ الْقِلَّةِ، وَأُغْنِي بِهِ بَعْدَ الْعَيْلَةِ، وَأَجْمَعُ بِهِ بَعْدَ الْفُرْقَةِ، وَأُؤَلِّفُ بِهِ بَيْنَ قُلُوبٍ مُخْتَلِفَةٍ، وَأَهْوَاءٍ مُتَشَتِّتَةٍ، وَأُمَمٍ مُتَفَرِّقَةٍ، وَأَجْعَلُ أُمَّتَهُ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ."
+     ],
+     "tr": [
+      "Dalam sebagian jalur riwayatnya, dari Ibnu Ishaq[^12]:",
+      "*«...bukan pula orang yang suka berteriak di pasar-pasar, tidak menghias diri dengan ucapan keji[^13], dan tidak suka mengucapkan kata-kata kotor[^14].*",
+      "*Aku meluruskannya untuk setiap kebaikan, dan Aku menganugerahinya setiap akhlak yang mulia. Aku jadikan ketenangan pakaiannya, kebajikan syiarnya[^15], takwa batinnya[^16], hikmah akalnya, kejujuran dan kesetiaan tabiatnya, pemaafan dan kebaikan akhlaknya, keadilan jalan hidupnya, kebenaran syariatnya, petunjuk imamnya[^17], Islam agamanya, dan Ahmad namanya.*",
+      "*Dengannya Aku menunjuki setelah kesesatan, mengajar setelah kebodohan, meninggikan setelah kerendahan[^18], dan memasyhurkan setelah tak dikenal[^19]. Dengannya Aku memperbanyak setelah sedikit, memberi kecukupan setelah kekurangan, mengumpulkan setelah perpecahan, dan mempersatukan hati yang berbeda, keinginan yang bercerai-berai, dan umat-umat yang terpecah. Dan Aku jadikan umatnya sebaik-baik umat yang dikeluarkan bagi manusia.»*",
+      "*(Sampel berhenti di sini. Riwayat berikutnya dalam pasal yang sama, \"Wa fi hadits akhar...\", tidak diterjemahkan dalam sampel ini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Cocok dengan Qur'an Shamela: al-Ahzab 33:45. Teks Arab memotong ayat sesudah «dan pemberi peringatan»; sisa ayat tidak diterjemahkan di sini.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Al-atsarah*: dengan dhammah berarti kemuliaan, dan dengan kasrah berarti sesuatu yang dikhususkan bagi seseorang atas orang lain; yang pertama dimaksud di sini. Terjemah memakai \"kekhususan\".",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "teks",
+     "t": "**[Teks]** Kalimat ini sulit diterjemahkan literal («saksi atas umatnya, untuk dirinya, dengan menyampaikan risalah»). Saya menafsirkannya sebagai: beliau bersaksi atas umat bahwa beliau telah menyampaikan, dan itu kekhususan beliau. Makna yang tepat bagi frasa *li nafsihi* (untuk dirinya) belum saya konfirmasi di syarah. **[Belum diverifikasi]**",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** 'Atha' bin Yasar: seorang tabi'in senior dari Madinah, wafat 94 atau 103 H.",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Memuat biografi 'Abdullah bin 'Amr bin al-'Ash (ahli ibadah, penulis hadis, wafat di Palestina pada usia 73 tahun) dan catatan bahwa an-Nawawi lebih menyukai ejaan \"al-'Ashi\" dengan ya'. Keterangan ini dari penyunting, tidak saya periksa.",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Ajal* berarti \"ya\"; seakan-akan kata \"ceritakan kepadaku\" diperlakukan seperti pertanyaan.",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Hadis ini dikeluarkan al-Bukhari sendiri di antara penulis *Kutub as-Sittah*, di dua tempat (tafsir dan jual-beli); penulis mengutip yang dalam jual-beli. **[Belum diverifikasi]** Tidak saya cek ke kitab itu. **[Teks]** Kutipan «Wahai Nabi, sesungguhnya Kami mengutusmu...» dalam riwayat ini diucapkan oleh 'Abdullah bin 'Amr sebagai sebagian sifat dalam Taurat, bukan sebagai ayat Al-Qur'an; maka saya cetak miring di dalam kutipan.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Hirz*: penjaga atau penjagaan. **[Syarah]** al-Qari: \"menjaga mereka, dengan petunjuknya, dari segala yang tidak disukai\" (ID 9918, ص ١/ ٦٤). *Al-ummiyyin* (kaum ummi) adalah orang Arab yang tidak bisa membaca dan menulis; al-Qari memerinci lebih jauh, tidak saya kutip.",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Pencarian di Shamela menunjukkan kalimat «Allah tidak akan mewafatkannya sampai...» juga dikutip di *at-Tafsir al-Mazhari* dan *Syarh az-Zurqani 'ala al-Mawahib*. Ini hanya menunjukkan kalimat itu dikutip di sana; saya tidak menilai status riwayat atau menelusuri jalurnya. **[Belum diverifikasi]**",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Memuat biografi 'Abdullah bin Salam (seorang pendeta Yahudi yang masuk Islam, wafat 43 H, termasuk yang dijanjikan surga menurut sabda Nabi). Tidak saya periksa.",
+     "f": false,
+     "x": true
+    },
+    "11": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi Ka'b al-Ahbar di halaman lain (hlm. 58).",
+     "f": false,
+     "x": true
+    },
+    "12": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Riwayat ini dikeluarkan Ibnu Abi Hatim dalam tafsir surah al-Fath dari Wahb bin Munabbih, dan Ibnu Ishaq adalah penulis *al-Maghazi*; ulama berbeda pendapat tentang celaan terhadapnya, dan penyunting menyebut yang benar ia terpercaya. Keterangan ini dari penyunting, tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "13": {
+     "l": "teks",
+     "t": "**[Teks]** Kata *mutazayyin* («menghias diri») dibaca *mutadayyin* («beragama») di sebagian naskah; penyunting edisi menilainya kemungkinan salah salin. Terjemah mengikuti *mutazayyin*.",
+     "f": false,
+     "x": true
+    },
+    "14": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Al-khana*: ucapan buruk.",
+     "f": false,
+     "x": true
+    },
+    "15": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Syi'ar*: kebiasaan dan tradisi.",
+     "f": false,
+     "x": true
+    },
+    "16": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Dhamir*: isi dada, batin.",
+     "f": false,
+     "x": true
+    },
+    "17": {
+     "l": "teks",
+     "t": "**[Teks]** *Imamahu* («imamnya» atau «pemimpinnya»). **[Penyunting edisi]** Sebagian naskah yang diandalkan membacanya *quddamahu* («di hadapannya»).",
+     "f": false,
+     "x": true
+    },
+    "18": {
+     "l": "teks",
+     "t": "**[Teks]** *Khamalah*: ketidakpopuleran; saya terjemahkan \"kerendahan\" mengikuti arus kalimat. Arti persisnya belum saya cek di kamus.",
+     "f": false,
+     "x": true
+    },
+    "19": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Usammi bihi ba'da an-nukrah*: penjelasannya dalam catatan edisi beberapa, antara lain: orang-orang tak dikenal menjadi terkenal karena beliau, atau Allah mengajari mereka tauhid yang tidak mereka ketahui, atau beliau diutus di masa kebodohan lalu yang pertama beriman adalah orang-orang lemah yang kemudian menjadi yang paling mulia. Terjemah saya tetap literal dan tidak memilih salah satu penjelasan.",
+     "f": false,
+     "x": true
+    }
+   }
+  },
+  "q1-b1-p3": {
+   "id": "q1-b1-p3",
+   "num": "Pasal 3",
+   "judul": "Khitab Allah kepada Nabi ﷺ yang lembut dan penuh penghormatan",
+   "ar": "الْفَصْلُ الثَّالِثُ فِيمَا وَرَدَ مِنْ خِطَابِهِ إِيَّاهُ مَوْرِدَ الْمُلَاطَفَةِ وَالْمَبَرَّةِ",
+   "sub": "Pasal ketiga: Khitab Allah kepada beliau yang datang dalam bentuk kelembutan dan kebajikan",
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 1, Bab 1, Pasal 3. Jilid 1 hlm. 79–82 (page_id 69–72). Berhenti pada riwayat Jibril dan «fa innahum la yukadzdzibunak» (hlm. 82); lanjutan pasal tidak dimasukkan.",
+    "Catatan akidah: pasal ini membahas ayat yang di permukaan terdengar seperti teguran. Terjemah mengikuti teks dan penjelasan Qadhi 'Iyadh; saya tidak menambah tafsir sendiri."
+   ],
+   "pengantar": "Ada teguran yang terdengar seperti kasih sayang, dan Qadhi 'Iyadh mengajak kita memperhatikan bagaimana Allah menegur Nabi ﷺ: pemaafan disebut lebih dulu, baru pertanyaan menyusul. Kita membacanya sebagai pelajaran adab, bagaimana bertutur kepada orang yang kita cintai.",
+   "sections": [
+    {
+     "h": "1. «Semoga Allah memaafkanmu»: pemaafan sebelum pertanyaan",
+     "pre": [],
+     "ar": [
+      "فَمِنْ ذَلِكَ قَوْلُهُ تَعَالَى: «عَفَا اللَّهُ عَنْكَ لِمَ أَذِنْتَ لَهُمْ». قَالَ أَبُو مُحَمَّدٍ مَكِّيٌّ: قِيلَ: هَذَا افْتِتَاحُ كَلَامٍ بِمَنْزِلَةِ: أَصْلَحَكَ اللَّهُ، وَأَعَزَّكَ اللَّهُ. وَقَالَ عَوْنُ بْنُ عَبْدِ اللَّهِ: أَخْبَرَهُ بِالْعَفْوِ قَبْلَ أَنْ يُخْبِرَهُ بِالذَّنْبِ. حَكَى السَّمَرْقَنْدِيُّ عَنْ بَعْضِهِمْ أَنَّ مَعْنَاهُ: عَافَاكَ اللَّهُ يَا سَلِيمَ الْقَلْبِ، لِمَ أَذِنْتَ لَهُمْ؟",
+      "قَالَ: وَلَوْ بَدَأَ النَّبِيَّ ﷺ بِقَوْلِهِ «لِمَ أَذِنْتَ لَهُمْ» لَخِيفَ عَلَيْهِ أَنْ يَنْشَقَّ قَلْبُهُ مِنْ هَيْبَةِ هَذَا الْكَلَامِ. لَكِنَّ اللَّهَ تَعَالَى بِرَحْمَتِهِ أَخْبَرَهُ بِالْعَفْوِ حَتَّى سَكَنَ قَلْبُهُ. ثُمَّ قَالَ: «لِمَ أَذِنْتَ لَهُمْ» بِالتَّخَلُّفِ حَتَّى يَتَبَيَّنَ لَكَ الصَّادِقُ فِي عُذْرِهِ مِنَ الْكَاذِبِ. وَفِي هَذَا مِنْ عَظِيمِ مَنْزِلَتِهِ عِنْدَ اللَّهِ مَا لَا يَخْفَى عَلَى ذِي لُبٍّ، وَمِنْ إِكْرَامِهِ إِيَّاهُ وَبِرِّهِ بِهِ مَا يَنْقَطِعُ دُونَ مَعْرِفَةِ غَايَتِهِ نِيَاطُ الْقَلْبِ."
+     ],
+     "tr": [
+      "Di antaranya firman Allah ta'ala: «Semoga Allah memaafkanmu. Mengapa engkau mengizinkan mereka...» (QS at-Taubah [9]: 43)[^1]",
+      "Abu Muhammad Makki[^2] berkata: Dikatakan bahwa ini adalah pembuka ucapan, seperti «semoga Allah memperbaikimu» dan «semoga Allah memuliakanmu»[^3].",
+      "'Awn bin 'Abdullah[^4] berkata: Allah memberi tahu beliau tentang pemaafan sebelum memberi tahu tentang kesalahan[^5].",
+      "as-Samarqandi meriwayatkan dari sebagian ulama bahwa maknanya: «Semoga Allah menyelamatkanmu, wahai yang bersih hatinya. Mengapa engkau mengizinkan mereka?»[^6]",
+      "Ia berkata: Seandainya Nabi ﷺ dibuka dengan ucapan «mengapa engkau mengizinkan mereka», dikhawatirkan hati beliau akan terbelah karena wibawa ucapan itu. Tetapi Allah ta'ala, dengan rahmat-Nya, memberi tahu beliau tentang pemaafan lebih dulu sampai hati beliau tenang. Kemudian Dia berfirman: «Mengapa engkau mengizinkan mereka» untuk tidak ikut berperang, «sampai jelas bagimu siapa yang jujur di antara mereka dan engkau mengetahui orang-orang yang berdusta», supaya jelas bagimu orang yang jujur dalam uzurnya dan yang berdusta.",
+      "Dalam hal ini tampak kedudukan beliau yang agung di sisi Allah, yang tidak tersembunyi bagi orang berakal. Dan dalam penghormatan dan kebajikan Allah kepada beliau ada sesuatu yang membuat urat jantung terputus sebelum sampai pada ujung pengertiannya[^7].",
+      "Nifthawaih[^8] berkata: Sebagian orang berpendapat bahwa Nabi ﷺ ditegur dengan ayat ini. Mahasuci beliau dari itu. Sebenarnya beliau diberi pilihan, dan ketika beliau mengizinkan mereka, Allah ta'ala memberi tahu beliau bahwa seandainya beliau tidak mengizinkan, mereka akan tetap duduk di rumah karena kemunafikan mereka, dan bahwa tidak ada dosa atas beliau dalam mengizinkan mereka[^9]."
+     ]
+    },
+    {
+     "h": "2. Adab membaca teguran, dan «seandainya Kami tidak meneguhkanmu»",
+     "pre": [],
+     "ar": [
+      "قَالَ الْفَقِيهُ الْقَاضِي: يَجِبُ عَلَى الْمُسْلِمِ الْمُجَاهِدِ نَفْسَهُ، الرَّائِضِ بِزِمَامِ الشَّرِيعَةِ خُلُقَهُ، أَنْ يَتَأَدَّبَ بِآدَابِ الْقُرْآنِ فِي قَوْلِهِ وَفِعْلِهِ وَمُعَاطَاتِهِ وَمُحَاوَرَاتِهِ، فَهُوَ عُنْصُرُ الْمَعَارِفِ الْحَقِيقِيَّةِ، وَرَوْضَةُ الْآدَابِ الدِّينِيَّةِ وَالدُّنْيَوِيَّةِ. وَلْيَتَأَمَّلْ هَذِهِ الْمُلَاطَفَةَ الْعَجِيبَةَ فِي السُّؤَالِ مِنْ رَبِّ الْأَرْبَابِ الْمُنْعِمِ عَلَى الْكُلِّ، الْمُسْتَغْنِي عَنِ الْجَمِيعِ، وَيَسْتَثِرْ مَا فِيهَا مِنَ الْفَوَائِدِ، وَكَيْفَ ابْتَدَأَ بِالْإِكْرَامِ قَبْلَ الْعَتْبِ، وَآنَسَ بِالْعَفْوِ قَبْلَ ذِكْرِ الذَّنْبِ، إِنْ كَانَ ثَمَّ ذَنْبٌ.",
+      "وَقَالَ تَعَالَى: «وَلَوْلَا أَنْ ثَبَّتْنَاكَ لَقَدْ كِدْتَ تَرْكَنُ إِلَيْهِمْ شَيْئًا قَلِيلًا». قَالَ بَعْضُ الْمُتَكَلِّمِينَ: عَاتَبَ اللَّهُ الْأَنْبِيَاءَ صَلَوَاتُ اللَّهِ عَلَيْهِمْ بَعْدَ الزَّلَّاتِ، وَعَاتَبَ نَبِيَّنَا ﷺ قَبْلَ وُقُوعِهِ، لِيَكُونَ بِذَلِكَ أَشَدَّ انْتِهَاءً وَمُحَافَظَةً لِشَرَائِطِ الْمَحَبَّةِ. وَهَذِهِ غَايَةُ الْعِنَايَةِ.",
+      "ثُمَّ انْظُرْ كَيْفَ بَدَأَ بِثَبَاتِهِ وَسَلَامَتِهِ قَبْلَ ذِكْرِ مَا عَتَبَهُ عَلَيْهِ، وَخِيفَ أَنْ يَرْكَنَ إِلَيْهِ. فَفِي أَثْنَاءِ عَتْبِهِ بَرَاءَتُهُ، وَفِي طَيِّ تَخْوِيفِهِ تَأْمِينُهُ وَكَرَامَتُهُ."
+     ],
+     "tr": [
+      "Al-Faqih al-Qadhi[^10] berkata:",
+      "Seorang muslim yang berjuang melawan hawa nafsunya[^11], yang menundukkan akhlaknya dengan tali kekang syariat, wajib beradab dengan adab Al-Qur'an dalam ucapan, perbuatan, pergaulan, dan percakapannya. Sebab Al-Qur'an adalah sumber pengetahuan yang hakiki[^12] dan taman adab agama dan dunia.",
+      "Hendaklah ia merenungi kelembutan yang menakjubkan dalam pertanyaan ini, dari Tuhan segala tuhan yang melimpahkan nikmat kepada semua dan tidak butuh kepada siapa pun. Hendaklah ia menggali faedah di dalamnya[^13]: bagaimana Dia membuka dengan memuliakan sebelum menegur, dan menenteramkan dengan pemaafan sebelum menyebut kesalahan, jika memang di sana ada kesalahan[^14].",
+      "Dan Allah ta'ala berfirman: «Seandainya Kami tidak meneguhkanmu, sungguh hampir saja engkau condong sedikit kepada mereka.» (QS al-Isra' [17]: 74)[^15]",
+      "Sebagian ahli kalam[^16] berkata: Allah menegur para nabi shalawat Allah atas mereka setelah terjadinya ketergelinciran. Sedangkan Nabi kita ﷺ ditegur sebelum hal itu terjadi, agar beliau lebih menjauhinya dan lebih menjaga syarat-syarat cinta[^17]. Dan ini puncak perhatian.",
+      "Kemudian perhatikanlah: bagaimana Dia memulai dengan keteguhan dan keselamatan beliau sebelum menyebut hal yang Dia khawatirkan beliau condong kepadanya. Maka di tengah teguran itu ada pembebasan beliau, dan di dalam lipatan peringatan itu ada penjagaan dan kemuliaan beliau."
+     ]
+    },
+    {
+     "h": "3. «Mereka tidak mendustakanmu»",
+     "pre": [],
+     "ar": [
+      "وَمِثْلُهُ قَوْلُهُ تَعَالَى: «قَدْ نَعْلَمُ إِنَّهُ لَيَحْزُنُكَ الَّذِي يَقُولُونَ فَإِنَّهُمْ لَا يُكَذِّبُونَكَ» الْآيَةَ. قَالَ عَلِيٌّ رَضِيَ اللَّهُ عَنْهُ: قَالَ أَبُو جَهْلٍ لِلنَّبِيِّ ﷺ: إِنَّا لَا نُكَذِّبُكَ وَلَكِنْ نُكَذِّبُ بِمَا جِئْتَ بِهِ، فَأَنْزَلَ اللَّهُ تَعَالَى: «فَإِنَّهُمْ لَا يُكَذِّبُونَكَ» الْآيَةَ.",
+      "وَرُوِيَ: أَنَّ النَّبِيَّ ﷺ لَمَّا كَذَّبَهُ قَوْمُهُ حَزِنَ، فَجَاءَهُ جِبْرِيلُ عَلَيْهِ السَّلَامُ فَقَالَ: مَا يُحْزِنُكَ؟ قَالَ: كَذَّبَنِي قَوْمِي. فَقَالَ: إِنَّهُمْ يَعْلَمُونَ أَنَّكَ صَادِقٌ. فَأَنْزَلَ اللَّهُ تَعَالَى الْآيَةَ."
+     ],
+     "tr": [
+      "Semakna dengan itu firman Allah ta'ala: «Sungguh Kami mengetahui bahwa apa yang mereka katakan itu membuatmu sedih. Sebenarnya mereka bukan mendustakanmu...» (QS al-An'am [6]: 33, sampai akhir ayat)[^18]",
+      "'Ali radhiyallahu 'anhu berkata[^19]: Abu Jahl berkata kepada Nabi ﷺ, «Kami tidak mendustakanmu, tetapi kami mendustakan apa yang engkau bawa.» Maka Allah ta'ala menurunkan: «Sebenarnya mereka bukan mendustakanmu...» sampai akhir ayat.",
+      "Diriwayatkan[^20] bahwa ketika kaumnya mendustakan Nabi ﷺ, beliau bersedih. Jibril 'alaihissalam datang dan bertanya, «Apa yang membuatmu sedih?» Beliau menjawab, «Kaumku mendustakanku.» Jibril berkata, «Mereka tahu bahwa engkau jujur.» Maka Allah ta'ala menurunkan ayat itu.",
+      "*(Sampel berhenti di sini. Pasal 3 berlanjut dengan ayat-ayat lain tentang kelembutan khitab; tidak diterjemahkan dalam sampel ini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"at-Taubah 43\"; cocok dengan Qur'an Shamela (9:43). Teks Arab Qadhi 'Iyadh hanya mengutip «'afallahu 'anka lima adzinta lahum»; sisa ayat (sampai «orang-orang yang berdusta») muncul dalam penjelasannya di bawah dan saya ikuti dalam terjemah.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi Abu Muhammad Makki (halaman 67, catatan 7) dan sebagian naskah mencetak \"al-Makki\". Tidak saya periksa.",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "teks",
+     "t": "**[Teks]** *Ashlahakallah*, *a'azzakallah*: sapaan sopan sebelum menyampaikan hal yang mungkin berat. Terjemah saya biarkan literal.",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** 'Awn bin 'Abdullah bin 'Utbah bin Mas'ud al-Hudzali (Kufah), seorang zahid dan faqih; dikatakan riwayatnya dari para sahabat *mursal* dan ia bukan tabi'in; ia dinilai terpercaya, wafat sekitar 160-an H. Keterangan ini dari penyunting, tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "teks",
+     "t": "**[Teks]** *Adz-dzanb* secara harfiah berarti \"dosa\". Qadhi 'Iyadh sendiri menambahkan di bawah «jika memang di sana ada kesalahan» sehingga di terjemah saya pakai \"kesalahan\" supaya tidak terkesan beliau berdosa. Lihat catatan 14.",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Biografi as-Samarqandi di halaman 51, catatan 2 (Sampel 5, catatan 14).",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Niyath al-qalb*: urat yang menjadi tempat jantung bergantung, di sisi punggung; kiasan untuk sesuatu yang sangat besar sampai pemahaman tak sanggup mencapai ujungnya.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Nifthawaih: laqab Abu 'Abdullah Ibrahim bin Muhammad bin 'Arafah al-Azdi an-Nahwi al-Wasithi (244–323 H). Keterangan dari penyunting.",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Dalam sebagian naskah «fa lamma an adzina lahum». **[Teks]** Pendapat Nifthawaih ini disampaikan sebagai pendapat satu orang. Terjemah tidak menjadikannya sebagai kesimpulan Qadhi 'Iyadh.",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Sebagian naskah menambah «*wafaqahullah ta'ala*» (semoga Allah memberinya taufik).",
+     "f": false,
+     "x": true
+    },
+    "11": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Ar-ra'idh*: yang menjinakkan atau menundukkan; ungkapan tentang orang yang menertibkan akhlaknya dengan syariat.",
+     "f": false,
+     "x": true
+    },
+    "12": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *'Unshur*: asal-usul atau dasar.",
+     "f": false,
+     "x": true
+    },
+    "13": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Yastatsir*: menampakkan atau menggali.",
+     "f": false,
+     "x": true
+    },
+    "14": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari menjelaskan «in kana tsamma dzanb» sebagai: «tidak ada dosa di sana secara hakiki; ia hanya terjadi dalam bentuk teguran», dan menambah bahwa «kebaikan orang-orang baik adalah keburukan orang-orang yang didekatkan, karena lalai dalam keadaan itu dari memandang Sang Pemilik» (ID 9918, ص ١/ ٧٧). Ini penjelasan al-Qari yang sebagian mengandung ungkapan sufi; saya sampaikan sebagai kutipan dan tidak memasukkan ke terjemah.",
+     "f": false,
+     "x": true
+    },
+    "15": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"al-Isra' 74\"; cocok dengan Qur'an Shamela (17:74). **[Syarah]** al-Qari menyebut perbedaan sebab turun: ucapan Quraisy yang tidak mau membiarkan beliau mengusap Hajar Aswad sampai beliau menyentuh berhala mereka (dari Mujahid dan Ibnu Jubair), ada yang mengatakan soal mengundang orang kaya dan menyingkirkan orang fakir, dan ada yang lain (ID 9918, ص ١/ ٧٧). Al-Qari juga menyebut riwayat bahwa Nabi ﷺ berdoa «Ya Allah, jangan serahkan aku kepada diriku walau sekejap mata» saat ayat ini turun. **[Belum diverifikasi]** Semua riwayat sebab turun dan doa tersebut tidak saya telusuri sumbernya.",
+     "f": false,
+     "x": true
+    },
+    "16": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** \"Ahli kalam\" di sini maksudnya sebagian mufasir.",
+     "f": false,
+     "x": true
+    },
+    "17": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari: \"Allah menegur para nabi seperti Adam, Nuh, dan Dawud setelah tergelincir..., dan 'ketergelinciran' (*zallah*) ialah apa yang terjadi dari salik tanpa maksud menyelisihi\" (ID 9918, ص ١/ ٧٧). Penjelasan ini dari al-Qari, bukan dari Qadhi 'Iyadh. **[Penyunting edisi]** *Syara'ith* di sini berarti tanda-tanda.",
+     "f": false,
+     "x": true
+    },
+    "18": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"al-An'am 33\"; cocok dengan Qur'an Shamela (6:33). **[Penyunting edisi]** Bacaan *yukadzdzibunak* (tasydid) menurut jumhur, dan *yukdzibunak* (tanpa tasydid) menurut Nafi' dan al-Kisa'i. Saya mengikuti makna umum «mendustakan».",
+     "f": false,
+     "x": true
+    },
+    "19": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi 'Ali di halaman 54, catatan 4; menyebut riwayat ini dikeluarkan at-Tirmidzi dan dinilai sahih oleh al-Hakim. **[Belum diverifikasi]** Tidak saya cek, dan penilaian itu klaim penyunting.",
+     "f": false,
+     "x": true
+    },
+    "20": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Mengutip ad-Dilji: «Riwayat Jibril ini disebut dengan bentuk *ruwiya* (diriwayatkan) dan saya tidak tahu siapa yang meriwayatkannya.» **[Belum diverifikasi]** Karena itu riwayat ini saya terjemahkan dengan kata «Diriwayatkan», seperti teksnya, dan tidak saya anggap telah terbukti.",
+     "f": false,
+     "x": true
+    }
+   }
+  },
+  "q1-b1-p4": {
+   "id": "q1-b1-p4",
+   "num": "Pasal 4",
+   "judul": "Sumpah Allah demi kedudukan Nabi ﷺ",
+   "ar": "الْفَصْلُ الرَّابِعُ فِي قَسَمِهِ تَعَالَى بِعَظِيمِ قَدْرِهِ",
+   "sub": "Pasal keempat: Sumpah Allah ta'ala dengan keagungan kedudukan beliau",
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 1, Bab 1, Pasal 4. Jilid 1 hlm. 86–90 (page_id 76–80). Berhenti sesudah sabda «Ana sayyid walad Adam wa la fakhr» (hlm. 90).",
+    "Catatan: pasal ini memuat pendapat tentang huruf-huruf di awal surah (Yasin) dan tentang nama-nama Nabi ﷺ. Terjemah mengikuti teks; saya tidak memilih di antara pendapat itu."
+   ],
+   "pengantar": "Allah bersumpah demi banyak hal dalam Al-Qur'an, tetapi demi hidup seseorang, Qadhi 'Iyadh menyebut hanya satu: hidup Muhammad ﷺ. Kita membacanya pelan, bukan untuk membandingkan, melainkan untuk merasakan betapa dekat kedudukan beliau di sisi Tuhannya.",
+   "sections": [
+    {
+     "h": "1. «Demi hidupmu»",
+     "pre": [],
+     "ar": [
+      "قَالَ تَعَالَى: «لَعَمْرُكَ إِنَّهُمْ لَفِي سَكْرَتِهِمْ يَعْمَهُونَ». اتَّفَقَ أَهْلُ التَّفْسِيرِ فِي هَذَا أَنَّهُ قَسَمٌ مِنَ اللَّهِ ﷻ بِمُدَّةِ حَيَاةِ مُحَمَّدٍ ﷺ. وَأَصْلُهُ ضَمُّ الْعَيْنِ مِنَ الْعُمْرِ، وَلَكِنَّهَا فُتِحَتْ لِكَثْرَةِ الِاسْتِعْمَالِ. وَمَعْنَاهُ: وَبَقَائِكَ يَا مُحَمَّدُ. وَقِيلَ: وَعَيْشِكَ. وَقِيلَ: وَحَيَاتِكَ. وَهَذِهِ نِهَايَةُ التَّعْظِيمِ وَغَايَةُ الْبِرِّ وَالتَّشْرِيفِ.",
+      "قَالَ ابْنُ عَبَّاسٍ: مَا خَلَقَ اللَّهُ تَعَالَى وَمَا ذَرَأَ وَمَا بَرَأَ نَفْسًا أَكْرَمَ عَلَيْهِ مِنْ مُحَمَّدٍ ﷺ، وَمَا سَمِعْتُ اللَّهَ تَعَالَى أَقْسَمَ بِحَيَاةِ أَحَدٍ غَيْرِهِ. وَقَالَ أَبُو الْجَوْزَاءِ: مَا أَقْسَمَ اللَّهُ تَعَالَى بِحَيَاةِ أَحَدٍ غَيْرِ مُحَمَّدٍ ﷺ لِأَنَّهُ أَكْرَمُ الْبَرِيَّةِ عِنْدَهُ."
+     ],
+     "tr": [
+      "Allah ta'ala berfirman: «Demi umurmu (*la'amruka*), sesungguhnya mereka dalam kemabukan mereka terombang-ambing.» (QS al-Hijr [15]: 72)[^1]",
+      "Para ahli tafsir sepakat tentang ayat ini bahwa itu sumpah dari Allah ﷻ dengan masa hidup Muhammad ﷺ[^2]. Asalnya huruf 'ain di-*dhammah* (*'umruka*, dari kata *al-'umr*), tetapi di-*fathah* karena sering dipakai. Maknanya: «demi keberadaanmu (*baqa'ika*), wahai Muhammad.» Dikatakan pula: «demi kehidupanmu (*'aisyika*).» Dikatakan pula: «demi hidupmu (*hayatika*).» Inilah puncak pengagungan, kebaikan, dan penghormatan.",
+      "Ibnu 'Abbas[^3] berkata: «Tidak ada jiwa yang Allah ta'ala ciptakan, hamparkan, dan adakan[^4] yang lebih mulia di sisi-Nya daripada Muhammad ﷺ. Dan aku tidak pernah mendengar Allah ta'ala bersumpah dengan kehidupan seseorang selain beliau.»",
+      "Abu al-Jauza'[^5] berkata: «Allah ta'ala tidak bersumpah dengan kehidupan siapa pun selain Muhammad ﷺ, karena beliau adalah makhluk yang paling mulia di sisi-Nya.»"
+     ]
+    },
+    {
+     "h": "2. «Yasin»: pendapat tentang maknanya",
+     "pre": [],
+     "ar": [
+      "وَقَالَ تَعَالَى: «يس وَالْقُرْآنِ الْحَكِيمِ» الْآيَاتِ. اخْتَلَفَ الْمُفَسِّرُونَ فِي مَعْنَى «يس» عَلَى أَقْوَالٍ. فَحَكَى أَبُو مُحَمَّدٍ مَكِّيٌّ أَنَّهُ رُوِيَ عَنِ النَّبِيِّ ﷺ أَنَّهُ قَالَ: «لِي عِنْدَ رَبِّي عَشَرَةُ أَسْمَاءَ» ذَكَرَ مِنْهَا أَنَّ «طه» وَ«يس» اسْمَانِ لَهُ. وَحَكَى أَبُو عَبْدِ الرَّحْمَنِ السُّلَمِيُّ عَنْ جَعْفَرٍ الصَّادِقِ أَنَّهُ أَرَادَ: يَا سَيِّدُ، مُخَاطَبَةً لِنَبِيِّهِ ﷺ. وَعَنِ ابْنِ عَبَّاسٍ: «يس» يَا إِنْسَانُ، أَرَادَ مُحَمَّدًا ﷺ. وَقَالَ: هُوَ قَسَمٌ، وَهُوَ مِنْ أَسْمَاءِ اللَّهِ تَعَالَى. وَقَالَ الزَّجَّاجُ: قِيلَ: مَعْنَاهُ يَا مُحَمَّدُ. وَقِيلَ: يَا رَجُلُ. وَقِيلَ: يَا إِنْسَانُ. وَعَنِ ابْنِ الْحَنَفِيَّةِ: «يس» يَا مُحَمَّدُ. وَعَنْ كَعْبٍ: «يس» قَسَمٌ أَقْسَمَ اللَّهُ تَعَالَى بِهِ قَبْلَ أَنْ يَخْلُقَ السَّمَاءَ وَالْأَرْضَ بِأَلْفَيْ عَامٍ: يَا مُحَمَّدُ، إِنَّكَ لَمِنَ الْمُرْسَلِينَ. ثُمَّ قَالَ تَعَالَى: «وَالْقُرْآنِ الْحَكِيمِ إِنَّكَ لَمِنَ الْمُرْسَلِينَ».",
+      "فَإِنْ قُدِّرَ أَنَّهُ مِنْ أَسْمَائِهِ ﷺ وَصَحَّ فِيهِ أَنَّهُ قَسَمٌ كَانَ فِيهِ مِنَ التَّعْظِيمِ مَا تَقَدَّمَ، وَيُؤَكِّدُ فِيهِ الْقَسَمَ عَطْفُ الْقَسَمِ الْآخَرِ عَلَيْهِ. وَإِنْ كَانَ بِمَعْنَى النِّدَاءِ فَقَدْ جَاءَ قَسَمٌ آخَرُ بَعْدَهُ لِتَحْقِيقِ رِسَالَتِهِ وَالشَّهَادَةِ بِهِدَايَتِهِ: أَقْسَمَ اللَّهُ تَعَالَى بِاسْمِهِ وَكِتَابِهِ إِنَّهُ لَمِنَ الْمُرْسَلِينَ بِوَحْيِهِ إِلَى عِبَادِهِ، وَعَلَى صِرَاطٍ مُسْتَقِيمٍ مِنْ إِيمَانِهِ، أَيْ طَرِيقٍ لَا اعْوِجَاجَ فِيهِ وَلَا عُدُولَ عَنِ الْحَقِّ. قَالَ النَّقَّاشُ: لَمْ يُقْسِمِ اللَّهُ تَعَالَى لِأَحَدٍ مِنْ أَنْبِيَائِهِ بِالرِّسَالَةِ فِي كِتَابِهِ إِلَّا لَهُ. وَفِيهِ مِنْ تَعْظِيمِهِ وَتَمْجِيدِهِ، عَلَى تَأْوِيلِ مَنْ قَالَ إِنَّهُ «يَا سَيِّدُ»، مَا فِيهِ. وَقَدْ قَالَ ﷺ: «أَنَا سَيِّدُ وَلَدِ آدَمَ وَلَا فَخْرَ»."
+     ],
+     "tr": [
+      "Dan Allah ta'ala berfirman: «Yasin. Demi Al-Qur'an yang penuh hikmah...» (QS Yasin [36]: 1–2, dan seterusnya)[^6]",
+      "Para mufasir berbeda pendapat tentang makna «Yasin»; ada beberapa pendapat.",
+      "Abu Muhammad Makki[^7] meriwayatkan bahwa dari Nabi ﷺ diriwayatkan beliau bersabda, «Aku memiliki sepuluh nama di sisi Tuhanku,» dan di antaranya disebut bahwa «Thaha» dan «Yasin» adalah dua nama bagi beliau[^8].",
+      "Abu 'Abdurrahman as-Sulami[^9] meriwayatkan dari Ja'far ash-Shadiq[^10] bahwa maksudnya: «Wahai pemimpin,» sebagai sapaan kepada Nabi-Nya ﷺ.",
+      "Dari Ibnu 'Abbas[^11]: «Yasin» berarti «wahai manusia,» yang dimaksud adalah Muhammad ﷺ. Ia juga berkata: itu sumpah, dan itu salah satu nama Allah ta'ala.",
+      "az-Zajjaj[^12] berkata: Dikatakan maknanya «wahai Muhammad.» Dikatakan pula «wahai lelaki,» dan dikatakan «wahai manusia»[^13].",
+      "Dari Ibnu al-Hanafiyyah[^14]: «Yasin» berarti «wahai Muhammad.»",
+      "Dari Ka'b[^15]: «Yasin» adalah sumpah yang Allah ta'ala ucapkan dua ribu tahun sebelum menciptakan langit dan bumi: «Wahai Muhammad, sesungguhnya engkau benar-benar termasuk para rasul.» Kemudian Allah ta'ala berfirman: «Demi Al-Qur'an yang penuh hikmah, sesungguhnya engkau benar-benar termasuk para rasul.» (QS Yasin [36]: 2–3)",
+      "Jika dianggap bahwa itu salah satu nama beliau ﷺ dan benar bahwa itu sumpah, maka ada pengagungan seperti telah disebut, dan sumpah itu dikuatkan oleh sumpah lain yang disambungkan kepadanya. Jika maknanya sapaan, maka tetap ada sumpah lain sesudahnya untuk meneguhkan kerasulan beliau dan bersaksi atas petunjuknya. Allah ta'ala bersumpah dengan nama-Nya dan Kitab-Nya bahwa beliau benar-benar termasuk para rasul yang diutus dengan wahyu-Nya kepada para hamba-Nya, dan berada di atas jalan yang lurus dari keimanan-Nya, yakni jalan yang tidak bengkok dan tidak menyimpang dari kebenaran.",
+      "an-Naqqasy[^16] berkata: Allah ta'ala tidak bersumpah dalam Kitab-Nya atas kerasulan salah seorang nabi-Nya selain untuk beliau. Pada hal itu ada pengagungan dan pemuliaan, sesuai dengan penafsiran orang yang berpendapat bahwa maksudnya «wahai pemimpin». Dan beliau ﷺ telah bersabda: «Aku pemimpin keturunan Adam, dan itu bukan kebanggaan.»[^17]",
+      "*(Sampel berhenti di sini. Pasal 4 berlanjut dengan sumpah-sumpah lain; tidak diterjemahkan dalam sampel ini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"al-Hijr 72\"; cocok dengan Qur'an Shamela (15:72). **[Penyunting edisi]** *Ya'mahun*: bingung dan ragu. Terjemah «terombang-ambing» mengikuti arti itu. **[Syarah]** al-Qari: ayat ini terletak di tengah kisah kaum Luth. Ia menyebut dua pendapat tentang siapa yang dituju «mereka»: kaum Luth, atau kaum Quraisy; at-Thabari berpendapat Quraisy dan menjadikan kalimat sumpah itu sisipan di antara dua berita (ID 9918, ص ١/ ٨١). Terjemah saya tidak memilih.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "syarah",
+     "t": "**[Syarah]** al-Qari menambahkan bahwa sebagian mufasir (ia menyebut al-Baidhawi) berpendapat bahwa yang dimaksud ayat ini ialah Nabi Luth, sehingga yang dimaksud «ahli tafsir» dalam kalimat Qadhi 'Iyadh adalah sebagian besar dan jumhur mereka (ID 9918, ص ١/ ٨١). Al-Qari lalu menyebut riwayat Ibnu 'Abbas (al-Baihaqi, Ibnu Abi Syaibah, Ibnu Jarir) dan Abu Hurairah (Ibnu Mardawaih) sebagai penguat. **[Belum diverifikasi]** Saya tidak menelusuri riwayat-riwayat itu.",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Riwayat Ibnu 'Abbas ini dikeluarkan al-Baihaqi dalam *Dala'il*, Abu Nu'aim, dan Abu Ya'la. **[Belum diverifikasi]** Tidak saya cek, dan statusnya tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Dzara'a*: menciptakan, seakan khusus untuk keturunan; *bara'a*: menciptakan dengan membentuk. **[Syarah]** al-Qari menyebut kemungkinan tiga kata itu berarti satu hal dan diulang untuk penegasan (ID 9918, ص ١/ ٨١). Terjemah saya «menciptakan, menghamparkan, dan mengadakan» hanyalah pilihan kata Indonesia; ketiganya bukan padanan tunggal.",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Abu al-Jauza' (Aus bin 'Abdullah bin ar-Rabi'i al-Bashri), perawi hadis; dinilai terpercaya oleh al-Hakim; wafat 83 H di Jamajim. Keterangan ini dari penyunting, tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Cocok dengan Qur'an Shamela: surah Yasin ayat 1 adalah «Yasin». Rujukan edisi \"Yasin 1 dan 2\". Saya tidak menerjemahkan huruf «Yasin» dan hanya menuliskan transliterasinya karena maknanya dibahas pada paragraf berikutnya.",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Makki bin Abi Thalib; merujuk ke halaman 67 catatan 7.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Riwayat «sepuluh nama» ini terdapat dalam *Dala'il* Abu Nu'aim dan tafsir Ibnu Mardawaih dari jalur Abu Yahya at-Tamimi, yang disebut penyunting «pemalsu» (*wadhdhā'*), dari Saif bin Wahb yang dinilai lemah, dari Abu ath-Thufail. Penyunting juga mencatat bahwa jumlah sepuluh tidak menafikan nama yang lebih banyak, karena nama Nabi mendekati lima ratus. Ini klaim penyunting. **[Teks]** Qadhi 'Iyadh sendiri hanya menyebutkan «diriwayatkan» (*ruwiya*) tanpa menilai. Karena itu riwayat ini saya terjemahkan sebagai riwayat dan tidak saya nilai. Menurut penyunting, kata «Thaha» dan «Yasin» sebagai nama beliau juga merupakan pendapat Sa'id bin Jubair.",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi as-Sulami di halaman 61, catatan 4.",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi Ja'far ash-Shadiq di halaman 55, catatan 6.",
+     "f": false,
+     "x": true
+    },
+    "11": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Riwayat ini dikeluarkan Ibnu Abi Hatim. Kalimat «ia juga berkata» di sini adalah riwayat Ibnu Jarir dari Ibnu 'Abbas. **[Belum diverifikasi]** Tidak saya cek. **[Teks]** Kalimat «itu salah satu nama Allah ta'ala» saya terjemahkan apa adanya; saya tidak menafsirkannya.",
+     "f": false,
+     "x": true
+    },
+    "12": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** az-Zajjaj (Abu Ishaq Ibrahim bin Muhammad, w. 306 H): pakar bahasa Arab dan penulis tafsir.",
+     "f": false,
+     "x": true
+    },
+    "13": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** «Wahai lelaki» dalam bahasa Habasyah, menurut riwayat dari al-Hasan, Sa'id bin Jubair, dan Muqatil bahwa kata itu bahasa Habasyah. «Wahai manusia» dalam bahasa kabilah Thayyi', seperti dalam *al-Kasysyaf*, dan dari Ibnu 'Abbas bahwa asalnya *ya unaisin* (bentuk kecil) yang dipotong setengahnya karena sering dipakai sebagai panggilan. Semua ini dari penyunting, tidak saya periksa.",
+     "f": false,
+     "x": true
+    },
+    "14": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Muhammad putra 'Ali bin Abi Thalib, tabi'in senior, wafat 80 H di Madinah; riwayat ini disebut dikeluarkan al-Baihaqi dalam *Dala'il*. Tidak saya cek.",
+     "f": false,
+     "x": true
+    },
+    "15": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Riwayat Ka'b di sini dikritik oleh al-Munjani: «Pendapat ini sangat bermasalah, karena Al-Qur'an adalah kalam Allah yang qadim, sifat-Nya yang qadim, sehingga tidak sah disebutkan ia mendahului penciptaan bumi dengan jangka tertentu... Maka sebaiknya riwayat dari Ka'b ini dilemahkan sedapat mungkin. Dan kalau pun sah darinya, ilmunya diserahkan kepada Allah.» Penyunting lalu menanggapi bahwa Ka'b banyak mengutip dari kitab-kitab terdahulu. Ini perdebatan penyunting edisi dan al-Munjani, bukan perkataan Qadhi 'Iyadh. **[Belum diverifikasi]** Saya tidak menilai sah tidaknya riwayat Ka'b, dan sengaja menyampaikannya sebagai riwayat dengan catatan ini.",
+     "f": false,
+     "x": true
+    },
+    "16": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** an-Naqqasy (Abu Bakr Muhammad bin al-Hasan al-Mushili al-Baghdadi, ahli qira'at dan tafsir). Penyunting mencatat bahwa ia dinilai lemah oleh sebagian ulama, dan sebagian lain membela. Tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "17": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** al-Munjani mencatat bahwa kebanyakan riwayat berbunyi «Aku pemimpin keturunan Adam *pada hari kiamat*» seperti diriwayatkan Muslim dan at-Tirmidzi, dan menyebut redaksi yang lebih panjang yang diriwayatkan dari Abu Hurairah dan Abu Sa'id. **[Teks]** Qadhi 'Iyadh menukil tanpa batasan «pada hari kiamat»; terjemah mengikuti teksnya. **[Belum diverifikasi]** Rujukan hadis yang disebut penyunting tidak saya cek.",
+     "f": false,
+     "x": true
+    }
+   }
+  },
+  "q1-b1-p5": {
+   "id": "q1-b1-p5",
+   "num": "Pasal 5",
+   "judul": "Surah ad-Dhuha: enam bentuk kemuliaan",
+   "ar": "الْفَصْلُ الْخَامِسُ فِي قَسَمِهِ تَعَالَى جَدُّهُ لَهُ لِتَحَقُّقِ مَكَانَتِهِ عِنْدَهُ",
+   "sub": "Pasal kelima: Sumpah Allah ta'ala yang Mahaagung untuk beliau, guna meneguhkan kedudukan beliau di sisi-Nya",
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 1, Bab 1, Pasal 5. Jilid 1 hlm. 95–98 (page_id 85–88). Berhenti sebelum pembahasan «Wan-najmi idza hawa» (hlm. 98 akhir)."
+   ],
+   "pengantar": "Surah ini turun ketika wahyu terasa terhenti dan hati Nabi ﷺ ditimpa kesedihan. Qadhi 'Iyadh membacanya sebagai enam bentuk kasih sayang Allah. Kita membaca bersamanya, dan mungkin teringat betapa Allah tak pernah meninggalkan hamba yang mencari-Nya.",
+   "sections": [
+    {
+     "h": "1. Sebab turun surah dan enam bentuk kemuliaan",
+     "pre": [],
+     "ar": [
+      "قَالَ تَعَالَى: «وَالضُّحَى وَاللَّيْلِ إِذَا سَجَى» السُّورَةَ. اخْتُلِفَ فِي سَبَبِ نُزُولِ هَذِهِ السُّورَةِ. فَقِيلَ: كَانَ تَرْكُ النَّبِيِّ ﷺ قِيَامَ اللَّيْلِ لِعُذْرٍ نَزَلَ بِهِ، فَتَكَلَّمَتِ امْرَأَةٌ فِي ذَلِكَ بِكَلَامٍ. وَقِيلَ: بَلْ تَكَلَّمَ بِهِ الْمُشْرِكُونَ عِنْدَ فَتْرَةِ الْوَحْيِ، فَنَزَلَتِ السُّورَةُ.",
+      "قَالَ الْفَقِيهُ الْقَاضِي: تَضَمَّنَتْ هَذِهِ السُّورَةُ مِنْ كَرَامَةِ اللَّهِ تَعَالَى لَهُ، وَتَنْوِيهِهِ بِهِ، وَتَعْظِيمِهِ إِيَّاهُ سِتَّةَ وُجُوهٍ."
+     ],
+     "tr": [
+      "Allah ta'ala berfirman: «Demi waktu dhuha, dan demi malam apabila telah sunyi...» (QS ad-Dhuha [93]: 1–2, seluruh surah)[^1]",
+      "Para ulama berbeda pendapat tentang sebab turunnya surah ini[^2]. Dikatakan: Nabi ﷺ pernah tidak melakukan shalat malam karena suatu uzur yang menimpa beliau, lalu seorang perempuan mengucapkan sesuatu tentang hal itu[^3]. Dikatakan pula: justru orang-orang musyrik yang mengucapkannya ketika wahyu terhenti sejenak, lalu turunlah surah ini[^4].",
+      "Al-Faqih al-Qadhi berkata: Surah ini memuat enam bentuk kemuliaan dari Allah ta'ala bagi beliau, juga peninggian dan pengagungan atas beliau[^5]."
+     ]
+    },
+    {
+     "h": "2. Enam bentuk kemuliaan",
+     "pre": [],
+     "ar": [
+      "الْأَوَّلُ: الْقَسَمُ لَهُ عَمَّا أَخْبَرَهُ بِهِ مِنْ حَالِهِ بِقَوْلِهِ تَعَالَى: «وَالضُّحَى وَاللَّيْلِ إِذَا سَجَى» أَيْ: وَرَبِّ الضُّحَى. وَهَذَا مِنْ أَعْظَمِ دَرَجَاتِ الْمَبَرَّةِ.",
+      "الثَّانِي: بَيَانُ مَكَانَتِهِ عِنْدَهُ وَحُظْوَتِهِ لَدَيْهِ بِقَوْلِهِ تَعَالَى: «مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَى» أَيْ: مَا تَرَكَكَ وَمَا أَبْغَضَكَ. وَقِيلَ: مَا أَهْمَلَكَ بَعْدَ أَنِ اصْطَفَاكَ.",
+      "الثَّالِثُ: قَوْلُهُ تَعَالَى: «وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَى». قَالَ ابْنُ إِسْحَاقَ: أَيْ مَآلُكَ فِي مَرْجِعِكَ عِنْدَ اللَّهِ أَعْظَمُ مِمَّا أَعْطَاكَ مِنْ كَرَامَةِ الدُّنْيَا. وَقَالَ سَهْلٌ: أَيْ مَا ادَّخَرْتُ لَكَ مِنَ الشَّفَاعَةِ وَالْمَقَامِ الْمَحْمُودِ خَيْرٌ لَكَ مِمَّا أَعْطَيْتُكَ فِي الدُّنْيَا.",
+      "الرَّابِعُ: قَوْلُهُ تَعَالَى: «وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى». وَهَذِهِ آيَةٌ جَامِعَةٌ لِوُجُوهِ الْكَرَامَةِ، وَأَنْوَاعِ السَّعَادَةِ، وَشَتَاتِ الْإِنْعَامِ فِي الدَّارَيْنِ وَالزِّيَادَةِ. قَالَ ابْنُ إِسْحَاقَ: يُرْضِيهِ بِالْفَلَجِ فِي الدُّنْيَا وَالثَّوَابِ فِي الْآخِرَةِ. وَقِيلَ: يُعْطِيهِ الْحَوْضَ وَالشَّفَاعَةَ. وَرُوِيَ عَنْ بَعْضِ آلِ النَّبِيِّ ﷺ أَنَّهُ قَالَ: لَيْسَ فِي الْقُرْآنِ أَرْجَى مِنْهَا، وَلَا يَرْضَى رَسُولُ اللَّهِ ﷺ أَنْ يَدْخُلَ أَحَدٌ مِنْ أُمَّتِهِ النَّارَ.",
+      "الْخَامِسُ: مَا عَدَّ تَعَالَى عَلَيْهِ مِنْ نِعَمِهِ، وَقَرَّرَهُ مِنْ آلَائِهِ قَبْلَهُ فِي بَقِيَّةِ السُّورَةِ: مِنْ هِدَايَتِهِ إِلَى مَا هَدَاهُ لَهُ، أَوْ هِدَايَةِ النَّاسِ بِهِ، عَلَى اخْتِلَافِ التَّفَاسِيرِ؛ وَلَا مَالَ لَهُ فَأَغْنَاهُ بِمَا آتَاهُ، أَوْ بِمَا جَعَلَهُ فِي قَلْبِهِ مِنَ الْقَنَاعَةِ وَالْغِنَى؛ وَيَتِيمًا فَحَدَبَ عَلَيْهِ عَمُّهُ وَآوَاهُ إِلَيْهِ. وَقِيلَ: آوَاهُ إِلَى اللَّهِ. وَقِيلَ: «يَتِيمًا» لَا مِثَالَ لَكَ، فَآوَاكَ إِلَيْهِ. وَقِيلَ: الْمَعْنَى: أَلَمْ يَجِدْكَ فَهَدَى بِكَ ضَالًّا، وَأَغْنَى بِكَ عَائِلًا، وَآوَى بِكَ يَتِيمًا. ذَكَّرَهُ بِهَذِهِ الْمِنَنِ، وَأَنَّهُ عَلَى الْمَعْلُومِ مِنَ التَّفَاسِيرِ لَمْ يُهْمِلْهُ فِي حَالِ صِغَرِهِ وَعَيْلَتِهِ وَيُتْمِهِ وَقَبْلَ مَعْرِفَتِهِ بِهِ، وَلَا وَدَّعَهُ وَلَا قَلَاهُ، فَكَيْفَ بَعْدَ اخْتِصَاصِهِ وَاصْطِفَائِهِ.",
+      "السَّادِسُ: أَمَرَهُ بِإِظْهَارِ نِعْمَتِهِ عَلَيْهِ، وَشُكْرِ مَا شَرَّفَهُ بِهِ بِنَشْرِهِ، وَإِشَادَةِ ذِكْرِهِ، بِقَوْلِهِ تَعَالَى: «وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ»، فَإِنَّ مِنْ شُكْرِ النِّعْمَةِ التَّحَدُّثَ بِهَا. وَهَذَا خَاصٌّ لَهُ، عَامٌّ لِأُمَّتِهِ."
+     ],
+     "tr": [
+      "**Pertama:** sumpah untuk beliau atas apa yang Dia kabarkan tentang keadaan beliau, dalam firman-Nya: «Demi waktu dhuha, dan demi malam apabila telah sunyi». Maksudnya: demi Tuhan waktu dhuha. Ini termasuk tingkat kebajikan yang paling besar.",
+      "**Kedua:** penjelasan tentang kedudukan beliau di sisi-Nya dan kedekatan beliau kepada-Nya, dalam firman-Nya: «Tuhanmu tidak meninggalkanmu dan tidak membencimu» (QS ad-Dhuha [93]: 3). Maksudnya: tidak meninggalkanmu dan tidak membencimu. Dikatakan pula: tidak menelantarkanmu setelah memilihmu[^6].",
+      "**Ketiga:** firman-Nya: «Dan sungguh akhirat itu lebih baik bagimu daripada yang pertama (dunia)» (QS ad-Dhuha [93]: 4). Ibnu Ishaq[^7] berkata: «Tempat kembalimu di sisi Allah lebih besar daripada kemuliaan dunia yang Dia berikan kepadamu.» Sahl[^8] berkata: «Apa yang telah Aku simpan untukmu berupa syafaat dan kedudukan terpuji lebih baik bagimu daripada yang Aku berikan kepadamu di dunia.»",
+      "**Keempat:** firman-Nya: «Dan kelak Tuhanmu pasti akan memberimu, lalu engkau menjadi puas» (QS ad-Dhuha [93]: 5). Ini ayat yang menghimpun segala bentuk kemuliaan, macam-macam kebahagiaan, dan beragam nikmat di dua negeri, bahkan lebih. Ibnu Ishaq berkata: «Dia membuat beliau puas dengan kemenangan[^9] di dunia dan pahala di akhirat.» Dikatakan: Dia memberinya telaga dan syafaat[^10]. Diriwayatkan dari sebagian keluarga Nabi ﷺ bahwa ia berkata: «Dalam Al-Qur'an tidak ada ayat yang lebih menumbuhkan harapan daripada ini, dan Rasulullah ﷺ tidak akan rela jika ada seorang pun dari umatnya masuk neraka.»[^11]",
+      "**Kelima:** nikmat-nikmat yang Allah ta'ala sebutkan kepada beliau dan karunia yang Dia tegaskan sebelumnya dalam sisa surah: hidayah kepada apa yang Dia tunjukkan kepadanya, atau hidayah manusia melalui beliau (menurut perbedaan para mufasir)[^12]; bahwa beliau tidak berharta lalu Dia mencukupkannya dengan apa yang Dia berikan, atau dengan kepuasan dan kecukupan yang Dia letakkan dalam hatinya; dan bahwa beliau yatim lalu pamannya menyayangi[^13] dan menaunginya. Dikatakan pula: Dia menaunginya kepada Allah. Dikatakan pula: «yatim» artinya «tidak ada yang menyerupaimu», maka Dia menaungimu kepada-Nya. Dan dikatakan: maknanya, «Bukankah Dia mendapatimu, lalu menunjuki dengan perantaraanmu orang yang sesat, memberi kecukupan dengan perantaraanmu orang yang miskin, dan menaungi dengan perantaraanmu anak yatim?» Dia mengingatkan beliau akan karunia-karunia ini, dan bahwa, menurut tafsir yang dikenal, Dia tidak menelantarkan beliau ketika masih kecil, miskin, dan yatim, bahkan sebelum beliau mengenal-Nya, tidak pula meninggalkan dan membenci beliau. Maka bagaimana lagi setelah Dia mengkhususkan dan memilih beliau?",
+      "**Keenam:** Dia memerintahkan beliau untuk menampakkan nikmat-Nya atas beliau dan mensyukuri kemuliaan yang Dia berikan dengan menyebarkannya dan menyebut-nyebutnya, dalam firman-Nya: «Dan terhadap nikmat Tuhanmu, ceritakanlah» (QS ad-Dhuha [93]: 11). Sebab bagian dari syukur nikmat adalah menceritakannya[^14]. Ini khusus bagi beliau, sekaligus umum bagi umatnya.",
+      "*(Sampel berhenti di sini. Pasal 5 berlanjut dengan sumpah «wan-najmi idza hawa» dan seterusnya; tidak diterjemahkan dalam sampel ini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"ad-Dhuha 1 dan 2\"; cocok dengan Qur'an Shamela (93:1–2). Ayat-ayat yang dikutip dalam enam bentuk di bawah (93:3, 93:4, 93:5, 93:11) saya cocokkan dengan Qur'an Shamela; semua cocok dengan edisi.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "teks",
+     "t": "**[Teks]** Qadhi 'Iyadh menyampaikan dua pendapat sebab turun tanpa memilih. **[Penyunting edisi]** Pendapat kedua (orang musyrik ketika wahyu terhenti) disebut pendapat jumhur mufasir, dan sejalan dengan hadis riwayat Muslim dan at-Tirmidzi. **[Belum diverifikasi]** Tidak saya cek.",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Diriwayatkan al-Bukhari dan Muslim dari Jundab; al-Hakim meriwayatkan dari hadis al-Arqam bahwa perempuan itu adalah istri Abu Lahab. **[Belum diverifikasi]** Tidak saya cek, dan statusnya tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "teks",
+     "t": "**[Teks]** Terjemah «wahyu terhenti sejenak» untuk *fatrah al-wahy*; *fatrah* berarti masa jeda. Tidak saya tafsirkan lebih jauh.",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Tanwih*: mengangkat dan meninggikan; *nawwahtu bismihi*: aku meninggikan sebutan namanya. Saya menerjemahkannya «peninggian».",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "teks",
+     "t": "**[Teks]** Qadhi 'Iyadh menyebut dua tafsir untuk *wadda'aka* («meninggalkanmu» dan «menelantarkanmu»). Saya menerjemahkan keduanya.",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi Ibnu Ishaq di halaman 73, catatan 7 (Sampel 6, catatan 12). **[Teks]** Sebagian naskah membaca *malaka* («apa yang menjadi milikmu») dan bukan *ma'aluka* («tempat kembalimu»). Terjemah mengikuti *ma'aluka*.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi Sahl (at-Tustari) di halaman 58, catatan 6.",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Al-falaj* (dengan fathah dan sukun): kemenangan dan keberuntungan.",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Ini pendapat 'Ali bin Abi Thalib menurut penyebutan ats-Tsa'labi dalam tafsirnya. **[Belum diverifikasi]** Tidak saya cek.",
+     "f": false,
+     "x": true
+    },
+    "11": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Riwayat ini juga disebut diriwayatkan Abu Nu'aim dalam *al-Hilyah* sebagai *mauquf*, dan ad-Dailami dalam *Musnad al-Firdaus* sebagai *marfu'*. **[Teks]** Qadhi 'Iyadh hanya menulis «diriwayatkan dari sebagian keluarga Nabi»; terjemah mengikuti itu. **[Belum diverifikasi]** Status riwayat ini tidak saya nilai. Ini perkataan seorang perawi dari keluarga Nabi, bukan hadis yang saya nyatakan sahih.",
+     "f": false,
+     "x": true
+    },
+    "12": {
+     "l": "teks",
+     "t": "**[Teks]** Dua tafsir untuk *hadah ilaih*: «Dia menunjukinya kepada apa yang Dia tunjukkan» atau «manusia diberi hidayah melalui beliau». Saya sampaikan keduanya seperti dalam teks.",
+     "f": false,
+     "x": true
+    },
+    "13": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** *Hadaba*: menjadi lembut dan penuh kasih.",
+     "f": false,
+     "x": true
+    },
+    "14": {
+     "l": "teks",
+     "t": "**[Teks]** Variasi naskah: «*at-tahaddutsu*» («menceritakan») atau «*at-tahdits*» atau «*al-hadits*». Terjemah mengikuti yang tercetak, «menceritakannya».",
+     "f": false,
+     "x": true
+    }
+   }
+  },
+  "q1-b1-p6": {
+   "id": "q1-b1-p6",
+   "num": "Pasal 6",
+   "judul": "Ayat-ayat yang menghibur dan menenteramkan Nabi ﷺ",
+   "ar": "الْفَصْلُ السَّادِسُ فِيمَا وَرَدَ مِنْ قَوْلِهِ تَعَالَى فِي جِهَتِهِ ﷺ مَوْرِدَ الشَّفَقَةِ وَالْإِكْرَامِ",
+   "sub": "Pasal keenam: Firman Allah ta'ala tentang beliau ﷺ yang datang dalam bentuk kepedulian dan penghormatan",
+   "pembuka": null,
+   "meta": [
+    "Sumber: Asy-Syifa bi Ta'rif Huquq al-Mushthafa (محذوف الأسانيد), Shamela ID 23645. Qism 1, Bab 1, Pasal 6. Jilid 1 hlm. 106–110 (page_id 96–100), seluruh pasal.",
+    "Verifikasi ayat: semua rujukan ayat edisi (20:1–2, 18:6, 26:3–4, 15:94, 15:97, 13:32, 35:4, 51:52, 51:54, 52:48) saya cocokkan dengan Qur'an Shamela dan cocok."
+   ],
+   "pengantar": "Ada ayat-ayat yang bukan perintah dan bukan larangan, melainkan pelukan: Allah meringankan beban Nabi ﷺ yang terlalu keras memikul kecintaannya kepada umatnya. Qadhi 'Iyadh mengumpulkannya sebagai bukti bahwa kelembutan Allah mendahului segala. Kita membaca dengan tenang, dan mungkin merasa beban kita pun ikut diringankan.",
+   "sections": [
+    {
+     "h": "1. «Thaha»: ayat yang meringankan beban beliau",
+     "pre": [],
+     "ar": [
+      "قَالَ تَعَالَى: «طه مَا أَنْزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقَى». قِيلَ: «طه» اسْمٌ مِنْ أَسْمَائِهِ ﷺ. وَقِيلَ: هُوَ اسْمٌ لِلَّهِ. وَقِيلَ: مَعْنَاهُ: يَا رَجُلُ. وَقِيلَ: يَا إِنْسَانُ. وَقِيلَ: هِيَ حُرُوفٌ مُقَطَّعَةٌ لِمَعَانٍ. قَالَ الْوَاسِطِيُّ: أَرَادَ: يَا طَاهِرُ يَا هَادِي. وَقِيلَ: هُوَ أَمْرٌ مِنَ الْوَطْءِ، وَالْهَاءُ كِنَايَةٌ عَنِ الْأَرْضِ، أَيِ: اعْتَمِدْ عَلَى الْأَرْضِ بِقَدَمَيْكَ، وَلَا تُتْعِبْ نَفْسَكَ بِالِاعْتِمَادِ عَلَى قَدَمٍ وَاحِدَةٍ.",
+      "وَهُوَ قَوْلُهُ تَعَالَى: «مَا أَنْزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقَى». نَزَلَتِ الْآيَةُ فِيمَا كَانَ النَّبِيُّ ﷺ يَتَكَلَّفُهُ مِنَ السَّهَرِ وَالتَّعَبِ وَقِيَامِ اللَّيْلِ. عَنِ الرَّبِيعِ بْنِ أَنَسٍ قَالَ: كَانَ النَّبِيُّ ﷺ إِذَا صَلَّى قَامَ عَلَى رِجْلٍ وَرَفَعَ الْأُخْرَى، فَأَنْزَلَ اللَّهُ تَعَالَى: «طه» يَعْنِي: طَأِ الْأَرْضَ يَا مُحَمَّدُ، «مَا أَنْزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقَى» الْآيَةَ. وَلَا خَفَاءَ بِمَا فِي هَذَا كُلِّهِ مِنَ الْإِكْرَامِ وَحُسْنِ الْمُعَامَلَةِ. وَإِنْ جَعَلْنَا «طه» مِنْ أَسْمَائِهِ ﷺ كَمَا قِيلَ، أَوْ جُعِلَتْ قَسَمًا لِحَقِّ الْفَصْلِ بِمَا قَبْلَهُ، فَمِثْلُ هَذَا مِنْ نَمَطِ الشَّفَقَةِ وَالْمَبَرَّةِ."
+     ],
+     "tr": [
+      "Allah ta'ala berfirman: «Thaha. Kami tidak menurunkan Al-Qur'an kepadamu agar engkau menjadi susah payah.» (QS Thaha [20]: 1–2)[^1]",
+      "Dikatakan: «Thaha» adalah salah satu nama beliau ﷺ[^2]. Dikatakan: itu nama Allah[^3]. Dikatakan: artinya «wahai lelaki»[^4]. Dikatakan: «wahai manusia». Dikatakan: itu huruf-huruf yang terpotong, dengan makna-makna tertentu.",
+      "Al-Wasithi[^5] berkata: maksudnya «wahai yang suci, wahai pemberi petunjuk». Dikatakan pula: itu perintah dari kata *wath'* (menginjak), dan huruf *ha'* mengacu pada bumi, artinya: «berpijaklah di bumi dengan kedua kakimu, dan jangan melelahkan dirimu dengan bertumpu pada satu kaki.»",
+      "Itulah firman-Nya: «Kami tidak menurunkan Al-Qur'an kepadamu agar engkau menjadi susah payah.» Ayat itu turun berkenaan dengan keadaan Nabi ﷺ yang memaksakan diri dalam bergadang, kelelahan, dan shalat malam.",
+      "Dari ar-Rabi' bin Anas[^6], ia berkata: Apabila Nabi ﷺ shalat, beliau berdiri di atas satu kaki dan mengangkat kaki yang lain. Maka Allah ta'ala menurunkan «Thaha», artinya: «Injaklah bumi, wahai Muhammad», «Kami tidak menurunkan Al-Qur'an kepadamu agar engkau menjadi susah payah», sampai akhir ayat[^7].",
+      "Tidak tersembunyi betapa semua ini mengandung penghormatan dan perlakuan yang baik. Dan jika «Thaha» dianggap salah satu nama beliau ﷺ seperti dikatakan, atau dijadikan sumpah yang menyambung dengan kalimat sesudahnya, maka hal seperti ini pun termasuk bentuk kepedulian dan kebajikan."
+     ]
+    },
+    {
+     "h": "2. «Barangkali engkau membinasakan dirimu»",
+     "pre": [],
+     "ar": [
+      "قَوْلُهُ تَعَالَى: «فَلَعَلَّكَ بَاخِعٌ نَفْسَكَ عَلَى آثَارِهِمْ إِنْ لَمْ يُؤْمِنُوا بِهَذَا الْحَدِيثِ أَسَفًا»، أَيْ: قَاتِلٌ نَفْسَكَ لِذَلِكَ غَضَبًا أَوْ غَيْظًا أَوْ جَزَعًا. وَمِثْلُهُ قَوْلُهُ تَعَالَى: «لَعَلَّكَ بَاخِعٌ نَفْسَكَ أَلَّا يَكُونُوا مُؤْمِنِينَ»، ثُمَّ قَالَ تَعَالَى: «إِنْ نَشَأْ نُنَزِّلْ عَلَيْهِمْ مِنَ السَّمَاءِ آيَةً فَظَلَّتْ أَعْنَاقُهُمْ لَهَا خَاضِعِينَ».",
+      "وَمِنْ هَذَا الْبَابِ قَوْلُهُ تَعَالَى: «فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ» إِلَى قَوْلِهِ تَعَالَى: «وَلَقَدْ نَعْلَمُ أَنَّكَ يَضِيقُ صَدْرُكَ بِمَا يَقُولُونَ» إِلَى آخِرِ السُّورَةِ، وَقَوْلُهُ: «وَلَقَدِ اسْتُهْزِئَ بِرُسُلٍ مِنْ قَبْلِكَ» الْآيَةَ. قَالَ مَكِّيٌّ: سَلَّاهُ تَعَالَى بِمَا ذَكَرَ، وَهَوَّنَ عَلَيْهِ مَا يَلْقَاهُ مِنَ الْمُشْرِكِينَ، وَأَعْلَمَهُ أَنَّ مَنْ تَمَادَى عَلَى ذَلِكَ يَحِلُّ بِهِ مَا حَلَّ بِمَنْ قَبْلَهُ."
+     ],
+     "tr": [
+      "Firman-Nya ta'ala: «Maka barangkali engkau akan membinasakan dirimu karena sedih mengikuti jejak mereka, jika mereka tidak beriman kepada keterangan ini.» (QS al-Kahf [18]: 6)[^8]",
+      "Maksudnya: engkau membunuh dirimu karena itu, entah karena marah, geram, atau tak sabar.",
+      "Semisal itu firman-Nya ta'ala: «Barangkali engkau akan membinasakan dirimu karena mereka tidak beriman.» (QS asy-Syu'ara' [26]: 3) Kemudian Allah ta'ala berfirman: «Jika Kami menghendaki, niscaya Kami turunkan kepada mereka suatu tanda dari langit, lalu leher-leher mereka tunduk kepadanya.» (QS asy-Syu'ara' [26]: 4)",
+      "Termasuk dalam bab ini firman-Nya ta'ala: «Maka sampaikanlah dengan terang apa yang diperintahkan kepadamu, dan berpalinglah dari orang-orang musyrik» (QS al-Hijr [15]: 94) sampai firman-Nya ta'ala: «Dan sungguh Kami mengetahui bahwa dadamu menjadi sempit disebabkan apa yang mereka ucapkan» (QS al-Hijr [15]: 97), sampai akhir surah. Dan firman-Nya: «Sungguh rasul-rasul sebelum engkau pun telah diperolok-olokkan...» (QS ar-Ra'd [13]: 32), sampai akhir ayat.",
+      "Makki berkata: Allah ta'ala menghiburnya dengan apa yang Dia sebutkan, meringankan atasnya apa yang dialaminya dari orang-orang musyrik, dan memberitahunya bahwa siapa yang terus bertahan dalam hal itu akan ditimpa apa yang menimpa orang sebelumnya[^9]."
+     ]
+    },
+    {
+     "h": "3. Penghiburan lewat nasib para rasul sebelumnya",
+     "pre": [],
+     "ar": [
+      "وَمِثْلُ هَذِهِ التَّسْلِيَةِ قَوْلُهُ تَعَالَى: «وَإِنْ يُكَذِّبُوكَ فَقَدْ كُذِّبَتْ رُسُلٌ مِنْ قَبْلِكَ»، وَمِنْ هَذَا قَوْلُهُ تَعَالَى: «كَذَلِكَ مَا أَتَى الَّذِينَ مِنْ قَبْلِهِمْ مِنْ رَسُولٍ إِلَّا قَالُوا سَاحِرٌ أَوْ مَجْنُونٌ». عَزَّاهُ اللَّهُ تَعَالَى بِمَا أَخْبَرَ بِهِ عَنِ الْأُمَمِ السَّالِفَةِ وَمَقَالَتِهَا لِأَنْبِيَائِهِمْ قَبْلَهُ وَمِحْنَتِهِمْ بِهِمْ، وَسَلَّاهُ بِذَلِكَ عَنْ مِحْنَتِهِ بِمِثْلِهِ مِنْ كُفَّارِ مَكَّةَ، وَأَنَّهُ لَيْسَ أَوَّلَ مَنْ لَقِيَ ذَلِكَ. ثُمَّ طَيَّبَ نَفْسَهُ وَأَبَانَ عُذْرَهُ بِقَوْلِهِ تَعَالَى: «فَتَوَلَّ عَنْهُمْ» أَيْ أَعْرِضْ عَنْهُمْ «فَمَا أَنْتَ بِمَلُومٍ» أَيْ فِي أَدَاءِ مَا بَلَّغْتَ وَإِبْلَاغِ مَا حُمِّلْتَ. وَمِثْلُهُ قَوْلُهُ تَعَالَى: «وَاصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا»، أَيِ: اصْبِرْ عَلَى أَذَاهُمْ، فَإِنَّكَ بِحَيْثُ نَرَاكَ وَنَحْفَظُكَ. سَلَّاهُ اللَّهُ تَعَالَى بِهَذَا فِي آيٍ كَثِيرَةٍ مِنْ هَذَا الْمَعْنَى."
+     ],
+     "tr": [
+      "Semisal penghiburan ini firman-Nya ta'ala: «Dan jika mereka mendustakanmu, maka sungguh rasul-rasul sebelum engkau pun telah didustakan.» (QS Fathir [35]: 4)[^10]",
+      "Termasuk di dalamnya firman-Nya ta'ala: «Demikianlah, tidak ada seorang rasul pun yang datang kepada orang-orang sebelum mereka melainkan mereka berkata: Dia tukang sihir atau orang gila.» (QS adz-Dzariyat [51]: 52)",
+      "Allah ta'ala menghibur beliau dengan kabar tentang umat-umat terdahulu, ucapan mereka kepada nabi-nabi mereka sebelum beliau, dan ujian yang dialami para nabi karena mereka. Dengan itu Dia menghibur beliau dari ujian serupa yang beliau alami dari kafir Makkah, dan bahwa beliau bukan yang pertama mengalaminya. Kemudian Dia menenangkan jiwa beliau dan menjelaskan uzurnya dengan firman-Nya ta'ala: «Maka berpalinglah dari mereka» (QS adz-Dzariyat [51]: 54), artinya: tinggalkan mereka, «maka engkau tidak tercela», yakni dalam menunaikan apa yang telah engkau sampaikan dan dalam menyampaikan apa yang dibebankan kepadamu.",
+      "Semisal itu firman-Nya ta'ala: «Dan bersabarlah menunggu keputusan Tuhanmu, karena sesungguhnya engkau berada dalam penglihatan Kami» (QS ath-Thur [52]: 48). Maksudnya: bersabarlah atas gangguan mereka, karena engkau berada di tempat yang Kami lihat dan Kami jaga. Allah ta'ala menghibur beliau dengan ini dalam banyak ayat yang semakna.",
+      "*(Pasal 6 selesai dalam sampel ini. Pasal 7 dan seterusnya tidak diterjemahkan di sini.)*"
+     ]
+    }
+   ],
+   "notes": {
+    "1": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"Thaha 1 dan 2\"; cocok dengan Qur'an Shamela (20:1–2). Huruf «Thaha» saya tulis transliterasi saja karena maknanya dibahas di paragraf sesudahnya.",
+     "f": false,
+     "x": true
+    },
+    "2": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** «Karena hadis yang telah lalu», yaitu riwayat «sepuluh nama» di Pasal 4 (Sampel 8, catatan 8), yang ia kritik keras. **[Belum diverifikasi]** Status riwayat itu tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "3": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Ini pendapat Ibnu 'Abbas. **[Teks]** Terjemah saya biarkan seperti teksnya («itu nama Allah»); saya tidak menafsirkan lebih jauh.",
+     "f": false,
+     "x": true
+    },
+    "4": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Dalam bahasa 'Akk (nama kabilah).",
+     "f": false,
+     "x": true
+    },
+    "5": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Merujuk ke biografi al-Wasithi di halaman 91, catatan 4. Tidak saya ulangi.",
+     "f": false,
+     "x": true
+    },
+    "6": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** ar-Rabi' bin Anas (Abu Hatim al-Bakri al-Bashri), seorang tabi'in; ia dinilai *shaduq* (jujur) tetapi memiliki beberapa kekeliruan, menurut Ibnu Hajar; wafat 139 H. Keterangan ini dari penyunting, tidak saya nilai.",
+     "f": false,
+     "x": true
+    },
+    "7": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Hadis ini aslinya bersanad; penulis menghapus sanadnya demi ringkas. Disebutkan bahwa penulis membawakannya dari tafsir 'Abd bin Humaid dari ar-Rabi' bin Anas secara *mursal*, dan Ibnu Mardawaih meriwayatkan dari 'Ali secara bersambung dengan redaksi yang menyebut beliau berdiri semalaman sampai kakinya bengkak, mengangkat satu kaki dan menaruh kaki yang lain, lalu Jibril turun berkata «Injaklah bumi dengan kedua kakimu...». **[Belum diverifikasi]** Tidak saya cek, dan penilaian statusnya bukan dari saya.",
+     "f": false,
+     "x": true
+    },
+    "8": {
+     "l": "penerjemah",
+     "t": "**[Penerjemah]** Edisi mencetak \"al-Kahf 6\"; cocok dengan Qur'an Shamela (18:6). Ayat-ayat berikutnya juga cocok dengan edisi: asy-Syu'ara' 26:3 dan 26:4, al-Hijr 15:94 dan 15:97, ar-Ra'd 13:32, Fathir 35:4, adz-Dzariyat 51:52 dan 51:54, ath-Thur 52:48. **[Teks]** *Ba'khi'un nafsaka*: «membunuh dirimu», dijelaskan Qadhi 'Iyadh sebagai karena marah, geram, atau tak sabar. Terjemah saya «membinasakan dirimu».",
+     "f": false,
+     "x": true
+    },
+    "9": {
+     "l": "editor",
+     "t": "**[Penyunting edisi]** Makki bin Abi Thalib; merujuk ke halaman 67, catatan 7. Sebagian naskah membaca «*ma yalqa*» dan bukan «*ma yalqahu*» (perbedaan kecil, tidak mengubah arti). Tidak saya periksa lebih jauh.",
+     "f": false,
+     "x": true
+    },
+    "10": {
+     "l": "teks",
+     "t": "**[Teks]** Sebagian naskah «*maqaluha*» dan bukan «*maqalatuha*»; keduanya berarti «ucapan mereka». Terjemah mengikuti yang tercetak.",
+     "f": false,
+     "x": true
+    }
+   }
   }
  }
 };
 // ===================================================================
+const CHIPC = {"Teks":"teks","Penyunting edisi":"editor","Syarah":"syarah","Penerjemah":"penerjemah","Belum diverifikasi":"belum"};
 const LABEL = {teks:"Teks", editor:"Penyunting edisi", syarah:"Syarah", penerjemah:"Penerjemah"};
 const $ = s => document.querySelector(s);
 const load = (k,d) => { try { const v = localStorage.getItem(k); return v===null ? d : v } catch(e) { return d } };
@@ -783,6 +1964,7 @@ const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;
 const norm = s => s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/['’`ʿʾ‘-]/g," ").replace(/\s+/g," ");
 function inl(s){
   return esc(s)
+   .replace(/\*\*\[(Teks|Penyunting edisi|Syarah|Penerjemah|Belum diverifikasi)\]\*\*/g,(m,x)=>`<span class="chip ${CHIPC[x]}">[${x}]</span>`)
    .replace(/`([^`]+)`/g,'<span class="ar-i" lang="ar" dir="rtl">$1</span>')
    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
    .replace(/\*([^*]+)\*/g,"<em>$1</em>")
@@ -798,7 +1980,7 @@ ORDER.forEach(id => { const p=P[id];
   HAY[id] = norm([p.num,p.judul,p.ar||"",p.pengantar||"",...p.sections.flatMap(s=>[s.h||"",...s.ar,...s.tr]),
     ...Object.values(p.notes).map(n=>n.t)].join(" ")); });
 
-function chipHTML(n){ return `<span class="chip ${n.l}">[${LABEL[n.l]}]</span>` + (n.f ? `<span class="chip belum">[Belum diverifikasi]</span>` : ""); }
+function chipHTML(n){ if(n.x) return ""; return `<span class="chip ${n.l}">[${LABEL[n.l]}]</span>` + (n.f ? `<span class="chip belum">[Belum diverifikasi]</span>` : ""); }
 function noteBody(t){
   const ls = t.split("\n"), out=[]; let ul=false, first=true;
   for(const l of ls){
@@ -868,7 +2050,7 @@ function renderPasal(){
     const pre = s.pre.map(t=>`<p class="pre">${lines(t)}</p>`).join("");
     const on = mark && mark.id===cur && mark.i===k;
     const refs = [...new Set((s.tr.join(" ").match(/\[\^(\d+)\]/g)||[]).map(x=>x.replace(/\D/g,"")))].filter(n=>p.notes[n]&&p.notes[n].l==="syarah");
-    const sy = T==="seq" ? refs.map(n=>`<details class="syarah"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("") : "";
+    const sy = T==="seq" ? refs.map(n=>`<details class="syarahbox"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("") : "";
     const mk = `<button class="mark ${on?"on":""}" data-mark="${k}" aria-pressed="${on}" title="Tandai sebagai bacaan terakhir">📍${on?" ditandai":""}</button>`;
     const h = s.h?`<h3>${esc(s.h)}</h3>`:"";
     if(T==="seq") return `<section class="bag" id="bag-${k}">${mk}${h}${pre}${ar?`<div class="arbox">${ar}</div>`:""}${tr?`<div class="lab">Terjemah</div><div class="tr">${tr}</div>`:""}${sy}</section>`;
@@ -884,7 +2066,7 @@ function renderPasal(){
    <section class="kartu">
      <div class="crumb">${esc(crumb)}${crumb?" · ":""}${esc(p.num)}</div>
      ${p.ar?`<p class="ar" lang="ar">${esc(p.ar)}</p>`:""}
-     <h2>${inl(p.judul)}</h2>
+     <h2>${inl(p.judul)}</h2>${p.sub?`<div class="crumb">${inl(p.sub)}</div>`:""}
      ${pb}
      <div class="tools"><button data-fav="1" class="${fav?"on":""}" aria-pressed="${fav}">${fav?"★ Favorit":"☆ Favorit"}</button><button data-jump="catatan-pribadi">✎ Catatan saya</button></div>
    </section>

@@ -30,16 +30,30 @@ SUMBER = [
              dict(ar="أَنْتَ مَعَ مَنْ أَحْبَبْتَ",
                   tr="Engkau bersama orang yang engkau cintai.",
                   ref="Hadis Anas radhiyallahu 'anhu (status tidak dinilai penerjemah)")]),
+    dict(file="v3-04-Wajib-Mengikuti-Nabi.md", qism="q2", bab="q2-b1", ids=["q2-b1-p3"], num="Pasal 3", judul="Wajibnya mengikuti beliau ﷺ"),
+    dict(file="v3-05-Pujian-Allah-kepada-Nabi.md", qism="q1", bab="q1-b1", ids=["q1-b1-p1"], num="Pasal 1",
+         judul="Pujian Allah kepada beliau ﷺ (dengan Mukadimah Bagian Pertama)"),
+    dict(file="v3-06-Nabi-Saksi-dan-Sifat-di-Taurat.md", qism="q1", bab="q1-b1", ids=["q1-b1-p2"], num="Pasal 2",
+         judul="Nabi sebagai saksi, dan sifat beliau ﷺ dalam Taurat"),
+    dict(file="v3-07-Khitab-yang-Lembut.md", qism="q1", bab="q1-b1", ids=["q1-b1-p3"], num="Pasal 3",
+         judul="Khitab Allah kepada Nabi ﷺ yang lembut dan penuh penghormatan"),
+    dict(file="v3-08-Sumpah-Allah-demi-Nabi.md", qism="q1", bab="q1-b1", ids=["q1-b1-p4"], num="Pasal 4",
+         judul="Sumpah Allah demi kedudukan Nabi ﷺ"),
+    dict(file="v3-09-Surah-Adh-Dhuha.md", qism="q1", bab="q1-b1", ids=["q1-b1-p5"], num="Pasal 5",
+         judul="Surah ad-Dhuha: enam bentuk kemuliaan"),
+    dict(file="v3-10-Ayat-Penghibur-Nabi.md", qism="q1", bab="q1-b1", ids=["q1-b1-p6"], num="Pasal 6",
+         judul="Ayat-ayat yang menghibur dan menenteramkan Nabi ﷺ"),
 ]
 
 # ---- Struktur navigasi (Qism > Bab > Pasal). Tambah pasal baru di sini. ----
 QISM = [
     dict(id="pembuka", label="Pembuka", title=None, bab=[
         dict(id="muk", label="", title=None, pasal=["muk"])]),
-    dict(id="q1", label="Qism 1", title=None, sisa="Bab lain: belum diisi", bab=[
+    dict(id="q1", label="Qism 1", title="Pengagungan Allah atas kedudukan Nabi ﷺ", sisa="Bab lain: belum diisi", bab=[
+        dict(id="q1-b1", label="Bab 1", title="Pujian Allah ta'ala kepada beliau", pasal=["q1-b1-p1","q1-b1-p2","q1-b1-p3","q1-b1-p4","q1-b1-p5","q1-b1-p6"], sisa="Pasal lain: belum diisi"),
         dict(id="q1-b2", label="Bab 2", title=None, pasal=["q1-b2-p17"], sisa="Pasal lain: belum diisi")]),
     dict(id="q2", label="Qism 2", title=None, sisa="Bab lain: belum diisi", bab=[
-        dict(id="q2-b1", label="Bab 1", title=None, pasal=[], kosong=True),
+        dict(id="q2-b1", label="Bab 1", title=None, pasal=["q2-b1-p3"], sisa="Pasal lain: belum diisi"),
         dict(id="q2-b2", label="Bab 2", title="Luzum mahabbatihi ﷺ (wajibnya mencintai beliau)",
              pasal=["q2-b2-p1", "q2-b2-p2"], sisa="Pasal lain: belum diisi")]),
     dict(id="q3", label="Qism 3", title=None, bab=[], kosong=True),
@@ -58,7 +72,15 @@ UNVERIF = re.compile(
     r"perlu dicek|untuk dicek|dicek (lagi )?ke syarah|tidak (saya )?membandingkan|tidak menelusur|tidak saya cek", re.I)
 
 
+LBL = {"teks": "teks", "penyunting edisi": "editor", "syarah": "syarah", "penerjemah": "penerjemah", "belum diverifikasi": "belum"}
+EXPL = re.compile(r"^\*\*\[([^\]]+)\]\*\*")
+
+
 def label_for(prefix, n, text):
+    m = EXPL.match(text)
+    if m and m.group(1).lower() in LBL:
+        k = LBL[m.group(1).lower()]
+        return "teks" if k == "teks" else k
     if (prefix, n) in OVERRIDE:
         return OVERRIDE[(prefix, n)]
     t = re.sub(r"^\W+", "", text).lower()
@@ -67,6 +89,12 @@ def label_for(prefix, n, text):
     if t.startswith(("al-qari", "penjelasan al-qari", "asy-syumunni")):
         return "syarah"
     return "penerjemah"
+
+
+def note_obj(prefix, n, t):
+    if EXPL.match(t):  # label eksplisit di berkas: jangan ditebak
+        return dict(l=label_for(prefix, n, t), t=t, f=False, x=True)
+    return dict(l=label_for(prefix, n, t), t=t, f=bool(UNVERIF.search(t)))
 
 
 ARAB = re.compile(r"[\u0600-\u06FF]")
@@ -101,7 +129,7 @@ def build_file(s):
     head, _, notes_part = text.partition("\n## Catatan kaki")
     notes = parse_notes(notes_part)
     chunks = re.split(r"\n---\n", head)
-    meta = [re.sub(r"\*\*|\*", "", l).strip() for l in chunks[0].splitlines() if l.startswith("**")]
+    meta = [re.sub(r"\*\*|\*", "", l).strip() for l in chunks[0].splitlines() if l.startswith("**") and not l.startswith("**Format catatan")]
     pengantar = None
     pasal_list, cur = [], None
     ids = list(s["ids"])
@@ -151,10 +179,10 @@ def build_file(s):
         p["notes"] = {}
         for n in sorted({int(x) for x in re.findall(r"\[\^(\d+)\]", blob)}):
             if n in notes:
-                p["notes"][n] = dict(l=label_for(prefix, n, notes[n]), t=notes[n], f=bool(UNVERIF.search(notes[n])))
+                p["notes"][n] = note_obj(prefix, n, notes[n])
     used = {n for p in pasal_list for n in p["notes"]}
     for n in sorted(set(notes) - used):  # catatan yatim -> pasal pertama
-        pasal_list[0]["notes"][n] = dict(l=label_for(prefix, n, notes[n]), t=notes[n], f=bool(UNVERIF.search(notes[n])))
+        pasal_list[0]["notes"][n] = note_obj(prefix, n, notes[n])
     pasal_list[0]["pengantar"] = pengantar
     return pasal_list, meta
 
@@ -170,11 +198,11 @@ def main():
                 assert pb["ar"] in "\n".join("\n".join(sec["ar"]) for sec in p["sections"]) or pb["ar"].split()[0] in " ".join(" ".join(sec["ar"]) for sec in p["sections"]), "pembuka tidak ditemukan di teks: " + pb["ref"]
             num = p.get("numHint") or s["num"]
             judul = p["title"] or s.get("judul") or (p["sub"] or "").split(": ", 1)[-1]
-            if p["sub"] and not p["title"]:
+            if p["sub"] and not p["title"] and not s.get("judul"):
                 judul = p["sub"].split(": ", 1)[-1]
             pasal[p["id"]] = dict(
                 id=p["id"], num=num + (" (bagian awal)" if p.get("awal") else ""),
-                judul=judul, ar=p["arTitle"] or s.get("ar"), sub=None,
+                judul=judul, ar=p["arTitle"] or s.get("ar"), sub=(p["sub"] if s.get("judul") else None),
                 pembuka=pb, meta=meta, pengantar=p.get("pengantar"),
                 sections=p["sections"], notes={str(k): v for k, v in p["notes"].items()})
     data = dict(qism=QISM, pasal=pasal)
