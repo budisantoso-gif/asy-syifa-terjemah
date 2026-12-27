@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6b52">
+<title>Asy-Syifa bi Ta'rif Huquq al-Mushthafa — Terjemah (draf)</title>
+<style>
+@font-face{font-family:Amiri;font-weight:400;font-style:normal;src:url(data:font/woff2;base64,__FONT400__) format("woff2")}
+@font-face{font-family:Amiri;font-weight:700;font-style:normal;src:url(data:font/woff2;base64,__FONT700__) format("woff2")}
+:root{--bg:#f7f4ec;--card:#fff;--ink:#22261f;--mute:#6b7064;--line:#e4ddcc;--acc:#1f6b52;--soft:#e8f1ec;--gold:#a9822f;--fs:17px;
+ --c-teks:#1d5fa8;--b-teks:#e5eefa;--c-editor:#8a5a00;--b-editor:#fbf0d6;--c-syarah:#6a3fa0;--b-syarah:#efe7f8;--c-penerjemah:#1f6b52;--b-penerjemah:#e1f1e9;--c-belum:#a3261f;--b-belum:#fbe6e3;
+ --pengantar-bg:#f1efe6}
+[data-theme=dark]{--bg:#121613;--card:#1a201c;--ink:#e8e6df;--mute:#99a096;--line:#2c352f;--acc:#6cc3a0;--soft:#203029;--gold:#d4ae5c;
+ --c-teks:#8db8ee;--b-teks:#1b2a3d;--c-editor:#e2b75a;--b-editor:#352c15;--c-syarah:#c3a2ec;--b-syarah:#2b2138;--c-penerjemah:#7fd1ae;--b-penerjemah:#193126;--c-belum:#f09a93;--b-belum:#3b1f1d;
+ --pengantar-bg:#1d241f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:1rem;margin:0;flex:1;line-height:1.3;min-width:0}
+header h1 small{display:block;color:var(--mute);font-weight:400;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 11px;cursor:pointer;min-height:36px}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1120px;margin:0 auto}
+nav{padding:14px;border-right:1px solid var(--line);position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+nav input[type=search]{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:8px}
+.navtools{display:flex;gap:6px;margin-bottom:10px}
+.navtools button{flex:1;font-size:.85rem;padding:2px 8px;min-height:32px}
+.navtools button.on{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+nav details{margin-bottom:6px}
+nav summary{cursor:pointer;font-weight:700;padding:6px 4px;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+nav summary::-webkit-details-marker{display:none}
+nav summary::before{content:"▸";color:var(--mute);margin-right:6px;font-size:.8em}
+nav details[open]>summary::before{content:"▾"}
+nav summary span{flex:1}
+nav summary small{font-weight:400;color:var(--mute);font-size:.75rem}
+.bab{margin:2px 0 6px 8px;padding-left:8px;border-left:2px solid var(--line)}
+.bab>.bl{font-size:.78rem;color:var(--mute);margin:4px 0 2px;letter-spacing:.02em}
+nav .p{display:flex;justify-content:space-between;gap:6px;width:100%;border:0;text-align:left;padding:7px 9px;margin-bottom:1px;min-height:40px;align-items:center}
+nav .p.on{background:var(--soft);color:var(--acc);font-weight:600}
+nav .p .ic{white-space:nowrap;font-size:.8rem;color:var(--gold)}
+.kosong{color:var(--mute);font-size:.82rem;padding:3px 9px;font-style:italic}
+.banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem;margin-bottom:10px}
+.banner button{font-size:.82rem;min-height:30px;margin-top:4px}
+main{padding:22px 20px 70px;max-width:780px;width:100%}
+.kartu{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:20px 20px 16px;text-align:center}
+.crumb{font-size:.78rem;color:var(--mute);letter-spacing:.04em}
+.ar,.ar-i{font-family:Amiri,"Traditional Arabic","Geeza Pro",serif}
+.ar{direction:rtl;text-align:right;font-size:calc(var(--fs)*1.45);line-height:2.1;margin:.35em 0}
+.kartu .ar{text-align:center;margin:.2em 0}
+.kartu h2{margin:.1em 0 .1em;font-size:1.25rem;line-height:1.4}
+.kartu .tools{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.kartu .tools button{font-size:.88rem}
+.kartu .tools button.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.pembuka{margin-top:14px;padding:12px 14px;border-top:1px dashed var(--line)}
+.pembuka .ar{font-size:calc(var(--fs)*1.3);line-height:2}
+.pembuka p{margin:.2em 0}
+.pembuka .ref{color:var(--gold);font-size:.8rem;letter-spacing:.03em}
+.meta{font-size:.78rem;color:var(--mute);margin:8px 2px 0}
+.meta div{margin:2px 0}
+.pengantar{margin:18px 0 6px;background:var(--pengantar-bg);border:1px dashed var(--mute);border-radius:12px;padding:12px 16px}
+.pengantar .lbl{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.pengantar .lbl b{color:var(--ink)}
+.pengantar p{margin:.3em 0;font-style:italic}
+section.bag{position:relative;margin-top:22px;padding-top:8px;border-top:1px solid var(--line)}
+section.bag:first-of-type{border-top:0}
+section.bag h3{margin:0 40px 4px 0;font-size:1.05rem}
+.mark{position:absolute;right:0;top:6px;font-size:.85rem;padding:0 8px;min-height:30px;color:var(--mute)}
+.mark.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.pre{color:var(--mute);font-size:.88rem;margin:4px 0}
+.arbox{background:transparent;border:0;border-right:3px solid var(--line);border-radius:0;padding:2px 14px 2px 0;margin:8px 0}
+.lab{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:12px 0 0}
+.tr p{margin:.55em 0}
+.tr em{color:inherit}
+.tr .kecil{color:var(--mute);font-size:.88rem}
+.ar-i{font-size:1.25em;direction:rtl;unicode-bidi:isolate}
+.sal{font-family:Amiri,serif;font-size:1.15em}
+sup.f{line-height:0}
+sup.f button{border:0;background:var(--soft);color:var(--acc);border-radius:6px;padding:0 5px;min-height:0;font-size:.72rem;font-weight:700;margin:0 1px;cursor:pointer}
+h3.cat{font-size:1.05rem;margin:34px 0 8px;padding-top:12px;border-top:2px solid var(--line)}
+ol.notes{list-style:none;margin:0;padding:0}
+ol.notes li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:.88rem;line-height:1.65;scroll-margin-top:70px}
+ol.notes li.hl{outline:2px solid var(--acc)}
+ol.notes ul{margin:.3em 0 .3em 1.1em;padding:0}
+.nn{font-weight:700;color:var(--mute);margin-right:6px}
+.chip{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:0 7px;margin-right:4px;vertical-align:1px;line-height:1.6}
+.chip.teks{color:var(--c-teks);background:var(--b-teks)}
+.chip.editor{color:var(--c-editor);background:var(--b-editor)}
+.chip.syarah{color:var(--c-syarah);background:var(--b-syarah)}
+.chip.penerjemah{color:var(--c-penerjemah);background:var(--b-penerjemah)}
+.chip.belum{color:var(--c-belum);background:var(--b-belum)}
+.syarah{margin:10px 0;border:1px solid var(--c-syarah);border-radius:12px;background:var(--b-syarah);padding:0 14px}
+.syarah summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--c-syarah);font-size:.92rem}
+.syarah .isi{padding:0 0 12px;font-size:.92rem;line-height:1.7}
+.syarah .src{font-size:.78rem;color:var(--mute);margin-bottom:6px}
+.legend{font-size:.8rem;color:var(--mute);margin:0 0 10px}
+.pribadi textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;resize:vertical}
+.pribadi small{color:var(--mute)}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.note{font-size:.82rem;color:var(--mute);border-top:1px solid var(--line);margin-top:22px;padding-top:12px}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:28px 20px;text-align:center;color:var(--mute)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2px solid var(--acc);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:12px 16px 16px;max-height:55vh;overflow:auto;transform:translateY(105%);transition:transform .18s;font-size:.92rem;line-height:1.65}
+#sheet.open{transform:none}
+#sheet .in{max-width:760px;margin:0 auto}
+#sheet .x{float:right;margin-left:8px}
+#menu{display:none}
+@media(max-width:780px){
+ .wrap{display:block}
+ #menu{display:inline-block}
+ nav{display:none;position:fixed;top:53px;left:0;right:0;bottom:0;height:auto;z-index:15;background:var(--bg);border-right:0}
+ nav.open{display:block}
+ main{padding:16px 14px 70px}
+ header{padding:6px 10px;gap:6px}
+ header h1{font-size:.85rem}
+ header button{padding:2px 9px}
+ .ar{font-size:calc(var(--fs)*1.35);line-height:2.05}
+ .kartu{padding:16px 12px 14px}
+ .arbox{padding:2px 10px 2px 0}
+}
+@media print{header,nav,.pager,.tools,.mark,#sheet,.pribadi{display:none!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <button id="menu" aria-label="Daftar bagian">☰</button>
+ <h1>Asy-Syifa bi Ta'rif Huquq al-Mushthafa<small>Qadhi 'Iyadh · terjemah Indonesia (draf)</small></h1>
+ <button id="min" aria-label="Perkecil huruf">A−</button>
+ <button id="plus" aria-label="Perbesar huruf">A+</button>
+ <button id="theme" aria-label="Ganti tema terang/gelap">◐</button>
+</header>
+<div class="wrap">
+ <nav id="nav" aria-label="Daftar bagian">
+  <input id="q" type="search" placeholder="Cari judul atau isi…" aria-label="Cari">
+  <div class="navtools"><button id="favf" aria-pressed="false">★ Favorit</button><button id="notef" aria-pressed="false">✎ Catatan saya</button></div>
+  <div id="resume"></div>
+  <div id="list"></div>
+ </nav>
+ <main id="main"></main>
+</div>
+<div id="sheet" role="dialog" aria-live="polite"><div class="in" id="sheetin"></div></div>
+<script>
+// ===================================================================
+// DATA: struktur Qism > Bab > Pasal. Isi pasal ada di DATA.pasal.
+// Menambah pasal: lihat build.py (otomatis dari berkas .md), atau tambah
+// objek baru di DATA.pasal dan daftarkan id-nya di DATA.qism[..].bab[..].pasal.
+// Markup teks: *miring*, **tebal**, `Arab sisipan`, [^n] = catatan kaki n.
+// Label catatan (l): teks | editor | syarah | penerjemah; f:true = Belum diverifikasi.
+// ===================================================================
+const DATA = __DATA__;
+// ===================================================================
+const LABEL = {teks:"Teks", editor:"Penyunting edisi", syarah:"Syarah", penerjemah:"Penerjemah"};
+const $ = s => document.querySelector(s);
+const load = (k,d) => { try { const v = localStorage.getItem(k); return v===null ? d : v } catch(e) { return d } };
+const save = (k,v) => { try { localStorage.setItem(k,v) } catch(e) {} };
+const loadJ = (k,d) => { try { return JSON.parse(load(k,"")) ?? d } catch(e) { return d } };
+const saveJ = (k,v) => save(k, JSON.stringify(v));
+
+const P = DATA.pasal;
+const ORDER = DATA.qism.flatMap(q => q.bab.flatMap(b => b.pasal));
+const INFO = {};  // id -> {qism, bab}
+DATA.qism.forEach(q => q.bab.forEach(b => b.pasal.forEach(id => INFO[id] = {q, b})));
+
+let cur = null, size = +load("sy_size",17), favs = loadJ("sy_fav",[]), notes = loadJ("sy_notes",{}),
+    mark = loadJ("sy_mark",null), pos = loadJ("sy_pos",null), favOnly = false, noteOnly = false;
+const openQ = new Set(DATA.qism.map(q=>q.id));
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const norm = s => s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/['’`ʿʾ‘-]/g," ").replace(/\s+/g," ");
+function inl(s){
+  return esc(s)
+   .replace(/`([^`]+)`/g,'<span class="ar-i" lang="ar" dir="rtl">$1</span>')
+   .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+   .replace(/\*([^*]+)\*/g,"<em>$1</em>")
+   .replace(/\[\^(\d+)\]/g,'<sup class="f"><button data-fn="$1" aria-label="Catatan kaki $1">$1</button></sup>')
+   .replace(/ﷺ/g,'<span class="sal">ﷺ</span>');
+}
+const lines = (s,tag) => inl(s).split("\n").join("<br>");
+const hasContent = id => !!P[id];
+
+// cari: kumpulkan teks tiap pasal sekali
+const HAY = {};
+ORDER.forEach(id => { const p=P[id];
+  HAY[id] = norm([p.num,p.judul,p.ar||"",p.pengantar||"",...p.sections.flatMap(s=>[s.h||"",...s.ar,...s.tr]),
+    ...Object.values(p.notes).map(n=>n.t)].join(" ")); });
+
+function chipHTML(n){ return `<span class="chip ${n.l}">[${LABEL[n.l]}]</span>` + (n.f ? `<span class="chip belum">[Belum diverifikasi]</span>` : ""); }
+function noteBody(t){
+  const ls = t.split("\n"), out=[]; let ul=false, first=true;
+  for(const l of ls){
+    const m = l.match(/^\s*-\s+(.*)/);
+    if(m){ if(!ul){ out.push("<ul>"); ul=true } out.push("<li>"+inl(m[1])+"</li>"); }
+    else { if(ul){ out.push("</ul>"); ul=false } out.push((first?"":"<br>")+inl(l)); }
+    first=false;
+  }
+  if(ul) out.push("</ul>");
+  return out.join("");
+}
+
+// ---------- navigasi samping ----------
+function matchP(id){
+  const q = norm($("#q").value.trim());
+  if(favOnly && !favs.includes(id)) return false;
+  if(noteOnly && !(notes[id]||"").trim()) return false;
+  return !q || HAY[id].includes(q);
+}
+function pRow(id){
+  const p = P[id], ic = [];
+  if(mark && mark.id===id) ic.push("📍");
+  if(favs.includes(id)) ic.push("★");
+  if((notes[id]||"").trim()) ic.push("✎");
+  return `<button class="p ${id===cur?"on":""}" data-go="${id}"><span>${p.judul.startsWith(p.num)?esc(p.judul):esc(p.num)+" · "+esc(p.judul)}</span><span class="ic">${ic.join(" ")}</span></button>`;
+}
+function renderList(){
+  const filt = $("#q").value.trim() || favOnly || noteOnly;
+  let html = "", any = false;
+  for(const q of DATA.qism){
+    let inner = "", n = 0;
+    for(const b of q.bab){
+      const rows = b.pasal.filter(matchP).map(pRow).join("");
+      n += b.pasal.filter(matchP).length;
+      let extra = "";
+      if(!filt){
+        if(b.kosong) extra = `<div class="kosong">Belum diisi</div>`;
+        else if(b.sisa) extra = `<div class="kosong">${esc(b.sisa)}</div>`;
+      }
+      if(!rows && !extra) continue;
+      const bl = (b.label||b.title) ? `<div class="bl">${esc(b.label)}${b.title?" — "+esc(b.title):""}</div>` : "";
+      inner += `<div class="bab">${bl}${rows}${extra}</div>`;
+    }
+    if(!filt){
+      if(q.kosong) inner += `<div class="kosong">Belum diisi</div>`;
+      else if(q.sisa) inner += `<div class="kosong">${esc(q.sisa)}</div>`;
+    }
+    if(!inner) continue;
+    any = any || n>0;
+    html += `<details data-q="${q.id}" ${(openQ.has(q.id)||filt)?"open":""}><summary><span>${esc(q.label)}${q.title?" — "+esc(q.title):""}</span><small>${n} pasal</small></summary>${inner}</details>`;
+  }
+  $("#list").innerHTML = html || "<p class='kosong'>Tidak ditemukan.</p>";
+  const m = mark && P[mark.id];
+  $("#resume").innerHTML = (!filt && m) ? `<div class="banner">📍 Penanda: <b>${esc(m.num)}</b>${mark.h?` — ${esc(mark.h)}`:""}<br><button data-resume="1">Lanjutkan di sini</button></div>` : "";
+}
+
+// ---------- halaman pasal ----------
+function renderPasal(){
+  const p = P[cur], inf = INFO[cur], i = ORDER.indexOf(cur);
+  const crumb = [inf.q.label, inf.b.label].filter(Boolean).join(" · ");
+  const pb = p.pembuka ? `<div class="pembuka"><p class="ar" lang="ar">${esc(p.pembuka.ar)}</p><p>${inl(p.pembuka.tr)}</p><div class="ref">${esc(p.pembuka.ref)}</div></div>` : "";
+  const fav = favs.includes(cur);
+  const secs = p.sections.map((s,k)=>{
+    const ar = s.ar.map(a=>`<p class="ar" lang="ar">${esc(a).split("\n").join("<br>")}</p>`).join("");
+    const tr = s.tr.map(t=>`<p${/^\*\(/.test(t)?' class="kecil"':""}>${lines(t)}</p>`).join("");
+    const pre = s.pre.map(t=>`<p class="pre">${lines(t)}</p>`).join("");
+    const on = mark && mark.id===cur && mark.i===k;
+    const refs = [...new Set((s.tr.join(" ").match(/\[\^(\d+)\]/g)||[]).map(x=>x.replace(/\D/g,"")))].filter(n=>p.notes[n]&&p.notes[n].l==="syarah");
+    const sy = refs.map(n=>`<details class="syarah"><summary>Syarah · catatan ${n} (dikutip, bukan perkataan Qadhi 'Iyadh)</summary><div class="isi"><div class="src">Penjelasan dari syarah, ditampilkan terpisah dari terjemah. Tertutup secara default.</div>${noteBody(p.notes[n].t)}</div></details>`).join("");
+    return `<section class="bag" id="bag-${k}">
+      <button class="mark ${on?"on":""}" data-mark="${k}" aria-pressed="${on}" title="Tandai sebagai bacaan terakhir">📍${on?" ditandai":""}</button>
+      ${s.h?`<h3>${esc(s.h)}</h3>`:""}${pre}
+      ${ar?`<div class="arbox">${ar}</div>`:""}
+      ${tr?`<div class="lab">Terjemah</div><div class="tr">${tr}</div>`:""}${sy}</section>`;
+  }).join("");
+  const nk = Object.keys(p.notes).sort((a,b)=>a-b);
+  const nl = nk.filter(n=>p.notes[n].l!=="syarah").length ? `<h3 class="cat">Catatan kaki</h3>
+    <p class="legend">Label: <span class="chip teks">[Teks]</span> variasi redaksi · <span class="chip editor">[Penyunting edisi]</span> · <span class="chip syarah">[Syarah]</span> dikutip, tampil di kotak ungu di bawah terjemah · <span class="chip penerjemah">[Penerjemah]</span> · <span class="chip belum">[Belum diverifikasi]</span></p>
+    <ol class="notes">${nk.filter(n=>p.notes[n].l!=="syarah").map(n=>`<li id="fn-${n}"><span class="nn">${n}.</span>${chipHTML(p.notes[n])}${noteBody(p.notes[n].t)}</li>`).join("")}</ol>` : "";
+  $("#main").innerHTML = `
+   <section class="kartu">
+     <div class="crumb">${esc(crumb)}${crumb?" · ":""}${esc(p.num)}</div>
+     ${p.ar?`<p class="ar" lang="ar">${esc(p.ar)}</p>`:""}
+     <h2>${inl(p.judul)}</h2>
+     ${pb}
+     <div class="tools"><button data-fav="1" class="${fav?"on":""}" aria-pressed="${fav}">${fav?"★ Favorit":"☆ Favorit"}</button><button data-jump="catatan-pribadi">✎ Catatan saya</button></div>
+   </section>
+   <div class="meta">${(p.meta||[]).map(m=>`<div>${inl(m)}</div>`).join("")}</div>
+   ${p.pengantar?`<aside class="pengantar"><div class="lbl"><b>Pengantar</b> · lapisan refleksi, bukan perkataan Qadhi 'Iyadh</div><p>${inl(p.pengantar)}</p></aside>`:""}
+   ${secs}
+   ${nl}
+   <h3 class="cat" id="catatan-pribadi">Catatan pribadi</h3>
+   <div class="pribadi"><textarea id="mynote" placeholder="Tulis catatan Anda untuk pasal ini (tersimpan di perangkat ini saja)…" aria-label="Catatan pribadi">${esc(notes[cur]||"")}</textarea><small id="saved"></small></div>
+   <div class="pager">
+     <button data-go="${ORDER[i-1]||""}" ${i<=0?"disabled":""}>← Sebelumnya</button>
+     <button data-go="${ORDER[i+1]||""}" ${i>=ORDER.length-1?"disabled":""}>Berikutnya →</button>
+   </div>
+   <p class="note">Draf terjemah (versi 2). Terjemah ini perlu dicocokkan lagi dengan teks sumber (Shamela) dan ditelaah oleh pihak yang berilmu sebelum dijadikan rujukan atau dibagikan. Status hadis tidak dinilai oleh penerjemah; keterangan takhrij yang tampil adalah kutipan dari penyunting edisi atau syarah dan diberi atribusi.</p>`;
+  $("#mynote").oninput = e => {
+    const v = e.target.value; if(v.trim()) notes[cur]=v; else delete notes[cur];
+    saveJ("sy_notes",notes); $("#saved").textContent = "Tersimpan di perangkat ini."; renderList();
+  };
+  document.title = `${p.num}${p.judul!==p.num?" · "+p.judul.replace(/ﷺ/g,"")+" ":" "}— Asy-Syifa (draf)`;
+}
+
+function go(id, y){
+  if(!hasContent(id)) return;
+  cur = id; save("sy_last", id); closeSheet();
+  if(location.hash !== "#/"+id) history.pushState(null,"","#/"+id);
+  renderList(); renderPasal();
+  $("#nav").classList.remove("open");
+  scrollTo(0, y||0);
+}
+function closeSheet(){ $("#sheet").classList.remove("open") }
+function openFn(n){
+  const note = P[cur].notes[n]; if(!note) return;
+  $("#sheetin").innerHTML = `<button class="x" data-close="1">Tutup ✕</button><span class="nn">Catatan ${n}.</span> ${chipHTML(note)}<div style="margin-top:6px">${noteBody(note.t)}</div>`;
+  $("#sheet").classList.add("open");
+  document.querySelectorAll("ol.notes li.hl").forEach(e=>e.classList.remove("hl"));
+  const li = $("#fn-"+n); if(li) li.classList.add("hl");
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if(!t.closest("#sheet") && !t.closest("[data-fn]")) closeSheet();
+  const b = t.closest("button"); if(!b) return;
+  if(b.dataset.go) go(b.dataset.go);
+  else if(b.dataset.fn) openFn(b.dataset.fn);
+  else if(b.dataset.close) closeSheet();
+  else if(b.dataset.fav){ favs = favs.includes(cur) ? favs.filter(x=>x!==cur) : [...favs,cur]; saveJ("sy_fav",favs); renderPasal(); renderList(); }
+  else if(b.dataset.mark !== undefined){
+    const k = +b.dataset.mark;
+    if(mark && mark.id===cur && mark.i===k) mark = null;
+    else mark = {id:cur, i:k, h:P[cur].sections[k].h || ""};
+    saveJ("sy_mark",mark); renderPasal(); renderList(); scrollToBag(k);
+  }
+  else if(b.dataset.resume){ goMark() }
+  else if(b.dataset.jump){ const el = document.getElementById(b.dataset.jump); if(el){ el.scrollIntoView({behavior:"smooth"}); setTimeout(()=>$("#mynote").focus({preventScroll:true}),350) } }
+});
+function scrollToBag(k){ const el = document.getElementById("bag-"+k); if(el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 70) }
+function goMark(){ if(!mark || !P[mark.id]) return; go(mark.id); scrollToBag(mark.i) }
+$("#list").addEventListener("toggle", e => { const d = e.target; if(d.dataset && d.dataset.q && !($("#q").value.trim()||favOnly||noteOnly)) d.open ? openQ.add(d.dataset.q) : openQ.delete(d.dataset.q) }, true);
+$("#q").oninput = renderList;
+const tog = (id, get, set) => $(id).onclick = () => { set(!get()); $(id).classList.toggle("on",get()); $(id).setAttribute("aria-pressed",get()); renderList() };
+tog("#favf", ()=>favOnly, v=>favOnly=v); tog("#notef", ()=>noteOnly, v=>noteOnly=v);
+$("#menu").onclick = () => $("#nav").classList.toggle("open");
+const setSize = n => { size=Math.max(14,Math.min(26,n)); document.documentElement.style.setProperty("--fs",size+"px"); save("sy_size",size) };
+$("#plus").onclick = () => setSize(size+1);
+$("#min").onclick = () => setSize(size-1);
+const setTheme = t => { document.documentElement.dataset.theme=t; save("sy_theme",t) };
+$("#theme").onclick = () => setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+setTheme(load("sy_theme", matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+setSize(size);
+
+// posisi bacaan terakhir (otomatis)
+let tmr; addEventListener("scroll", () => { clearTimeout(tmr); tmr = setTimeout(()=>{ if(cur){ pos={id:cur,y:Math.round(scrollY)}; saveJ("sy_pos",pos) } },400) }, {passive:true});
+addEventListener("popstate", () => { const id = location.hash.replace(/^#\//,""); if(hasContent(id)) { cur=id; save("sy_last",id); closeSheet(); renderList(); renderPasal(); scrollTo(0,0); } });
+
+// mulai
+const fromHash = location.hash.replace(/^#\//,"");
+const start = hasContent(fromHash) ? fromHash : (hasContent(load("sy_last","")) ? load("sy_last","") : ORDER[0]);
+go(start, (pos && pos.id===start && !fromHash) ? pos.y : 0);
+if(pos && pos.id===start && !fromHash && pos.y>0) requestAnimationFrame(()=>scrollTo(0,pos.y));
+</script>
+</body>
+</html>
